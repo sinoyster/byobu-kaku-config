@@ -1,0 +1,36 @@
+# Git ignore file for Byobu Kaku Config project
+
+# Log files
+*.log
+
+# Temporary files
+*.tmp
+*.swp
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swo
+*.swn
+
+# Backup files
+*.backup*
+*~
+
+# Personal notes
+notes/
+personal/
+
+# Testing files
+test/
+tests/
