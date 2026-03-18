@@ -1,102 +1,98 @@
 #!/bin/bash
-# Byobu Kaku 配置安装脚本
-# 该脚本自动配置 Byobu 以实现类似 Kaku 的功能
+# Byobu Kaku Configuration Installation Script
+# This script automatically configures Byobu to replicate Kaku's functionality
 
-set -e  # 遇到错误立即退出
+set -e  # Exit immediately on error
 
-echo "🚀 开始配置 Byobu 以实现类似 Kaku 的功能..."
+echo "🚀 Starting Byobu configuration to replicate Kaku functionality..."
 echo ""
 
-# 检查是否在正确的目录
+# Check if running in correct directory
 if [ ! -f "README.md" ]; then
-    echo "❌ 请在配置目录中运行此脚本"
+    echo "❌ Please run this script from the configuration directory"
     exit 1
 fi
 
-# 检查 Byobu 是否已安装
+# Check if Byobu is installed
 if ! command -v byobu &> /dev/null; then
-    echo "❌ Byobu 未安装"
-    echo "请先安装 Byobu:"
+    echo "❌ Byobu is not installed"
+    echo "Please install Byobu first:"
     echo "  Ubuntu/Debian: sudo apt install byobu"
     echo "  CentOS/RHEL: sudo yum install byobu"
     echo "  macOS: brew install byobu"
     exit 1
 fi
 
-# 检查 tmux 是否已安装
+# Check if tmux is installed
 if ! command -v tmux &> /dev/null; then
-    echo "❌ Tmux 未安装"
-    echo "请先安装 tmux"
+    echo "❌ Tmux is not installed"
+    echo "Please install tmux first"
     exit 1
 fi
 
-echo "✅ 检查通过：Byobu 和 Tmux 已安装"
+echo "✅ Check passed: Byobu and Tmux are installed"
 echo ""
 
-# 创建配置目录
-echo "📁 创建配置目录..."
+# Create configuration directory
+echo "📁 Creating configuration directory..."
 mkdir -p ~/.config/byobu
-echo "✅ 配置目录创建完成"
+echo "✅ Configuration directory created"
 echo ""
 
-# 备份现有配置
+# Backup existing configuration
 if [ -f ~/.config/byobu/.tmux.conf ]; then
     BACKUP_FILE="$HOME/.config/byobu/.tmux.conf.backup.$(date +%Y%m%d_%H%M%S)"
-    echo "📦 备份现有配置到: $BACKUP_FILE"
+    echo "📦 Backing up existing configuration to: $BACKUP_FILE"
     cp ~/.config/byobu/.tmux.conf "$BACKUP_FILE"
-    echo "✅ 备份完成"
+    echo "✅ Backup completed"
     echo ""
 fi
 
-# 复制配置文件
-echo "📋 复制配置文件..."
+# Copy configuration files
+echo "📋 Copying configuration files..."
 cp .tmux.conf ~/.config/byobu/.tmux.conf
-echo "✅ 配置文件复制完成"
+echo "✅ Configuration files copied"
 echo ""
 
-# 设置 Byobu 使用 tmux 后端
-echo "🔧 配置 Byobu 使用 tmux 后端..."
+# Configure Byobu to use tmux backend
+echo "🔧 Configuring Byobu to use tmux backend..."
 byobu-select-backend tmux
-echo "✅ Tmux 后端配置完成"
+echo "✅ Tmux backend configured"
 echo ""
 
-# 显示配置说明
-echo "📝 配置说明:"
+# Display configuration instructions
+echo "📝 Configuration instructions:"
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-echo "主要功能："
-echo "  ✓ 窗口标题显示当前目录路径"
-echo "  ✓ 面板分割快捷键（v: 垂直, s: 水平）"
-echo "  ✓ 面板导航（Alt + 方向键）"
-echo "  ✓ 窗口导航（Ctrl + PageUp/PageDown）"
-echo "  ✓ 鼠标支持"
-echo "  ✓ 自动重载配置（Ctrl + r）"
+echo "Main features:"
+echo "  ✓ Window title displays current directory path"
+echo "  ✓ Panel split shortcuts (v: vertical, s: horizontal)"
+echo "  ✓ Panel navigation (Alt + arrow keys)"
+echo "  ✓ Window navigation (Ctrl + PageUp/PageDown)"
+echo "  ✓ Mouse support"
+echo "  ✓ Auto-reload configuration (Ctrl + r)"
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 echo ""
 
-# 启动 Byobu
-echo "🚀 启动 Byobu..."
+# Launch Byobu
+echo "🚀 Launching Byobu..."
 echo ""
-echo "🎯 配置完成！"
+echo "🎯 Configuration completed!"
 echo ""
-echo "下一步："
-echo "  1. 启动 Byobu: byobu"
-echo "  2. 测试路径显示：cd 到不同目录，查看窗口标题"
-echo "  3. 测试快捷键：Alt + 方向键切换面板"
-echo "  4. 按 F5 重新加载配置"
+echo "Next steps:"
+echo "  1. Launch Byobu: byobu"
+echo "  2. Test path display: cd to different directories, check window titles"
+echo "  3. Test shortcuts: Alt + arrow keys to switch panels"
+echo "  4. Press F5 to reload configuration"
 echo ""
-echo "如果配置未生效，请运行："
+echo "If configuration does not take effect, run:"
 echo "  cd ~/projects/byobu-kaku-config"
 echo "  ./test-config.sh"
 echo ""
-echo "更多信息请查看："
-echo "  - quickstart.md: 快速开始指南"
-echo "  - troubleshooting.md: 故障排除指南"
+echo "For more information, see:"
+echo "  - README.md: Project overview"
+echo "  - quickstart.md: Quick start guide"
+echo "  - byobu-config.md: Detailed configuration guide"
+echo "  - tmux-config.md: Tmux configuration details"
+echo "  - kaku-comparison.md: Kaku feature comparison"
 echo ""
-echo "📖 更多信息请查看："
-echo "  - README.md: 项目概述"
-echo "  - quickstart.md: 快速开始指南"
-echo "  - byobu-config.md: 详细配置说明"
-echo "  - tmux-config.md: Tmux 配置详解"
-echo "  - kaku-comparison.md: Kaku 功能对比"
-echo ""
-echo "欢迎使用 Byobu Kaku 配置！"
+echo "Welcome to Byobu Kaku configuration!"

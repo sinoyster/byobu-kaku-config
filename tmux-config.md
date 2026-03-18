@@ -1,159 +1,159 @@
-# Tmux 配置详解
+# Tmux Configuration Details
 
-本文档详细说明如何在 Tmux 中配置显示当前路径的功能。
+This document details how to configure the current path display functionality in Tmux.
 
-## 1. 基础路径显示配置
+## 1. Basic Path Display Configuration
 
-### 1.1 自动重命名窗口
+### 1.1 Automatic Window Renaming
 
 ```tmux
-# 使用当前目录的 basename 作为窗口名
+# Use current directory's basename as window name
 set-option -g automatic-rename-format "#{b:pane_current_path}"
 
-# 使用完整路径作为窗口名
+# Use full path as window name
 set-option -g automatic-rename-format "#{pane_current_path}"
 ```
 
-### 1.2 窗口状态格式
+### 1.2 Window Status Format
 
 ```tmux
-# 当前窗口格式
+# Current window format
 set -g window-status-current-format "#{window_index} #{b:pane_current_path}*"
 
-# 其他窗口格式
+# Other windows format
 set -g window-status-format "#{window_index} #{b:pane_current_path}"
 ```
 
-## 2. 高级路径格式化
+## 2. Advanced Path Formatting
 
-### 2.1 替换家目录为 ~
+### 2.1 Replace Home Directory with ~
 
 ```tmux
-# 替换 $HOME 为 ~
+# Replace $HOME with ~
 set -g window-status-format "#{window_index} #{s|$HOME|~|:pane_current_path}"
 ```
 
-### 2.2 只显示目录名（basename）
+### 2.2 Only Show Directory Name (basename)
 
 ```tmux
-# 使用 b: 前缀获取 basename
+# Use b: prefix to get basename
 set -g window-status-format "#{window_index} #{b:pane_current_path}"
 ```
 
-### 2.3 限制路径长度
+### 2.3 Limit Path Length
 
 ```tmux
-# 限制显示长度为 24 字符，用省略号
+# Limit display length to 24 characters, use ellipsis
 set -g window-status-format "#{window_index} #{=|-24|…;s|$HOME|~|:pane_current_path}"
 ```
 
-### 2.4 复杂格式组合
+### 2.4 Complex Format Combination
 
 ```tmux
-# 显示目录名，替换 ~，只显示最后一部分
+# Show directory name, replace ~, only show last part
 set -g window-status-format "#{window_index} #{s|$HOME|~|;s|.*/||:pane_current_path}"
 ```
 
-## 3. 状态栏路径显示
+## 3. Status Bar Path Display
 
-### 3.1 在状态栏左侧显示路径
+### 3.1 Display Path on Status Bar Left Side
 
 ```tmux
-# 显示当前路径
+# Display current path
 set -g status-left '#{pane_current_path} '
 
-# 限制长度
+# Limit length
 set -g status-left '#{=|-30|…;pane_current_path} '
 ```
 
-### 3.2 在状态栏右侧显示路径
+### 3.2 Display Path on Status Bar Right Side
 
 ```tmux
-# 显示当前路径和时间
+# Display current path and time
 set -g status-right '#{pane_current_path} | %H:%M %d-%b'
 ```
 
-## 4. Format 变量详解
+## 4. Format Variables Detailed
 
-### 4.1 路径相关变量
+### 4.1 Path Related Variables
 
-| 变量 | 描述 |
+| Variable | Description |
 |------|------|
-| `#{pane_current_path}` | 当前面板的当前工作目录 |
-| `#{b:pane_current_path}` | 当前面板目录的 basename |
-| `#{d:pane_current_path}` | 当前面板目录的 dirname |
-| `#{pane_title}` | 面板标题 |
+| `#{pane_current_path}` | Current panel's current working directory |
+| `#{b:pane_current_path}` | Current panel directory's basename |
+| `#{d:pane_current_path}` | Current panel directory's dirname |
+| `#{pane_title}` | Panel title |
 
-### 4.2 窗口相关变量
+### 4.2 Window Related Variables
 
-| 变量 | 描述 |
+| Variable | Description |
 |------|------|
-| `#{window_index}` | 窗口索引（从 0 开始） |
-| `#{window_name}` | 窗口名称 |
-| `#{window_panes}` | 窗口中面板数量 |
-| `#{window_active}` | 是否为活动窗口 |
+| `#{window_index}` | Window index (starts from 0) |
+| `#{window_name}` | Window name |
+| `#{window_panes}` | Number of panels in window |
+| `#{window_active}` | Whether it's the active window |
 
-### 4.3 面板相关变量
+### 4.3 Panel Related Variables
 
-| 变量 | 描述 |
+| Variable | Description |
 |------|------|
-| `#{pane_index}` | 面板索引 |
-| `#{pane_current_command}` | 当前运行的命令 |
-| `#{pane_pid}` | 面板进程 ID |
+| `#{pane_index}` | Panel index |
+| `#{pane_current_command}` | Currently running command |
+| `#{pane_pid}` | Panel process ID |
 
-## 5. 配置示例
+## 5. Configuration Examples
 
-### 5.1 完整配置示例
+### 5.1 Complete Configuration Example
 
 ```tmux
-# 基础设置
+# Basic settings
 set -g base-index 1
 set -g pane-base-index 1
 set -g status-interval 5
 
-# 窗口标题显示当前目录
+# Window title shows current directory
 set -g automatic-rename on
 set -g automatic-rename-format "#{b:pane_current_path}"
 
-# 窗口状态格式
+# Window status format
 set -g window-status-format "#{window_index} #{b:pane_current_path}"
 set -g window-status-current-format "#{window_index} #{b:pane_current_path}*"
 
-# 状态栏显示当前路径
+# Status bar displays current path
 set -g status-left '#{pane_current_path} '
 set -g status-right '%H:%M %d-%b'
 
-# 颜色配置
+# Color configuration
 set -g status-style bg=black,fg=white
 set -g window-status-current-style bg=white,fg=black
 ```
 
-### 5.2 简化配置示例
+### 5.2 Simplified Configuration Example
 
 ```tmux
-# 最简单的路径显示配置
+# Simplest path display configuration
 set -g automatic-rename-format "#{b:pane_current_path}"
 set -g status-interval 5
 ```
 
-## 6. 常见问题
+## 6. Common Issues
 
-### 6.1 路径不更新
+### 6.1 Path Not Updating
 
-- 增加 `status-interval` 值（默认 15 秒）
-- 确保 tmux 版本 >= 2.3
+- Increase `status-interval` value (default 15 seconds)
+- Ensure tmux version >= 2.3
 
-### 6.2 路径显示不正确
+### 6.2 Path Display Incorrect
 
-- 检查是否启用了自动重命名：`set -g automatic-rename on`
-- 确保路径变量正确：`#{pane_current_path}`
+- Check if automatic renaming is enabled: `set -g automatic-rename on`
+- Ensure path variable is correct: `#{pane_current_path}`
 
-### 6.3 特殊字符显示问题
+### 6.3 Special Character Display Issues
 
-- 使用引号包裹路径变量
-- 避免在格式字符串中使用特殊字符
+- Quote path variables
+- Avoid special characters in format strings
 
-## 7. 参考链接
+## 7. Reference Links
 
-- [Tmux Formats 文档](https://github.com/tmux/tmux/wiki/Formats)
+- [Tmux Formats Documentation](https://github.com/tmux/tmux/wiki/Formats)
 - [Tmux Manual](https://man7.org/linux/man-pages/man1/tmux.1.html)

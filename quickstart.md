@@ -1,8 +1,8 @@
-# 快速开始指南
+# Quick Start Guide
 
-本指南帮助您快速配置 Byobu 以实现类似 Kaku 的功能，特别是显示当前路径。
+This guide helps you quickly configure Byobu to achieve similar functionality to Kaku, especially displaying the current path.
 
-## 1. 安装 Byobu
+## 1. Install Byobu
 
 ### Ubuntu/Debian
 ```bash
@@ -20,198 +20,198 @@ sudo yum install byobu
 brew install byobu
 ```
 
-## 2. 配置 Byobu 使用 tmux
+## 2. Configure Byobu to Use tmux
 
 ```bash
-# 选择 tmux 作为后端
+# Select tmux as backend
 byobu-select-backend tmux
 
-# 验证配置
+# Verify configuration
 byobu-select-backend
 ```
 
-## 3. 应用配置
+## 3. Apply Configuration
 
-### 方法一：使用安装脚本（推荐）
+### Method 1: Using Install Script (Recommended)
 
 ```bash
 cd ~/projects/byobu-kaku-config
 ./install.sh
 ```
 
-### 方法二：手动复制配置文件
+### Method 2: Manual Configuration File Copy
 
 ```bash
-# 创建配置目录（如果不存在）
+# Create configuration directory (if it doesn't exist)
 mkdir -p ~/.config/byobu
 
-# 复制配置文件
+# Copy configuration file
 cp ~/projects/byobu-kaku-config/.tmux.conf ~/.config/byobu/.tmux.conf
 ```
 
-## 4. 启动 Byobu
+## 4. Start Byobu
 
 ```bash
 byobu
 ```
 
-## 5. 验证配置
+## 5. Verify Configuration
 
-### 5.1 检查配置是否加载
+### 5.1 Check if Configuration is Loaded
 
-在 Byobu 中：
-1. 按 `Ctrl + b` 然后 `:` 进入命令模式
-2. 输入：`show-options -g automatic-rename-format`
-3. 应该显示：`automatic-rename-format "#{b:pane_current_path}"`
+In Byobu:
+1. Press `Ctrl + b` then `:` to enter command mode
+2. Enter: `show-options -g automatic-rename-format`
+3. Should display: `automatic-rename-format "#{b:pane_current_path}"`
 
-### 5.2 测试路径显示
+### 5.2 Test Path Display
 
-1. 创建新窗口（按 `F2`）
-2. 导航到不同目录：
+1. Create new window (press `F2`)
+2. Navigate to different directories:
    ```bash
    cd /var/log
    cd /etc
    cd ~
    ```
-3. 查看窗口标题是否显示目录名（如 `log`、`etc`、`home`）
+3. Check if window title displays directory names (e.g., `log`, `etc`, `home`)
 
-### 5.3 测试快捷键
+### 5.3 Test Shortcuts
 
-| 快捷键 | 功能 |
+| Shortcut | Function |
 |--------|------|
-| `Alt + 方向键` | 切换面板 |
-| `Ctrl + PageUp/PageDown` | 切换窗口 |
-| `Ctrl + b` 然后 `v` | 垂直分割面板 |
-| `Ctrl + b` 然后 `s` | 水平分割面板 |
-| `F5` | 重新加载配置 |
-| `Ctrl + r` | 重新加载配置（自定义）
+| `Alt + Arrow keys` | Switch panels |
+| `Ctrl + PageUp/PageDown` | Switch windows |
+| `Ctrl + b` then `v` | Vertical split panel |
+| `Ctrl + b` then `s` | Horizontal split panel |
+| `F5` | Reload configuration |
+| `Ctrl + r` | Reload configuration (custom) |
 
-## 4. 启动 Byobu
+## 4. Start Byobu
 
 ```bash
-# 启动 Byobu
+# Start Byobu
 byobu
 
-# 或者在现有终端中启动
+# Or start in existing terminal
 byobu-tmux
 ```
 
-## 5. 验证配置
+## 5. Verify Configuration
 
-### 5.1 检查路径显示
+### 5.1 Check Path Display
 
-1. 启动 Byobu
-2. 导航到不同目录（如 `cd /var/log`）
-3. 查看窗口标题是否显示当前目录名
+1. Start Byobu
+2. Navigate to different directories (e.g., `cd /var/log`)
+3. Check if window title displays current directory name
 
-### 5.2 测试快捷键
+### 5.2 Test Shortcuts
 
-| 快捷键 | 功能 |
+| Shortcut | Function |
 |--------|------|
-| `Alt + 方向键` | 切换面板 |
-| `Ctrl + PageUp/PageDown` | 切换窗口 |
-| `v` | 垂直分割面板 |
-| `s` | 水平分割面板 |
-| `F5` | 重新加载配置 |
+| `Alt + Arrow keys` | Switch panels |
+| `Ctrl + PageUp/PageDown` | Switch windows |
+| `v` | Vertical split panel |
+| `s` | Horizontal split panel |
+| `F5` | Reload configuration |
 
-## 6. 故障排除
+## 6. Troubleshooting
 
-如果配置未生效，请查看 [故障排除指南](troubleshooting.md) 或运行：
+If configuration doesn't take effect, please see [Troubleshooting Guide](troubleshooting.md) or run:
 
 ```bash
 cd ~/projects/byobu-kaku-config
 ./test-config.sh
 ```
 
-## 7. 常用命令
+## 7. Common Commands
 
-### 7.1 Byobu 会话管理
+### 7.1 Byobu Session Management
 
 ```bash
-# 启动新会话
+# Start new session
 byobu
 
-# 附加到现有会话
+# Attach to existing session
 byobu-tmux attach
 
-# 列出所有会话
+# List all sessions
 byobu-tmux list-sessions
 
-# 断开当前会话（在 Byobu 中按 F6）
+# Disconnect current session (press F6 in Byobu)
 ```
 
-### 7.2 Tmux 命令（在 Byobu 中使用）
+### 7.2 Tmux Commands (Used in Byobu)
 
 ```bash
-# 在 Byobu 中按 Ctrl + b 然后输入命令
-# 创建新窗口：c
-# 关闭窗口：&
-# 列出窗口：w
-# 重命名窗口：,
+# In Byobu, press Ctrl + b then enter command
+# Create new window: c
+# Close window: &
+# List windows: w
+# Rename window: ,
 ```
 
-## 7. 故障排除
+## 7. Troubleshooting
 
-### 7.1 路径不显示
+### 7.1 Path Not Displaying
 
-1. 检查是否使用 tmux backend：`byobu-select-backend`
-2. 重新加载配置：按 `F5`
-3. 检查 tmux 版本：`tmux -V`（需要 2.3+）
+1. Check if using tmux backend: `byobu-select-backend`
+2. Reload configuration: Press `F5`
+3. Check tmux version: `tmux -V` (needs 2.3+)
 
-### 7.2 快捷键无效
+### 7.2 Shortcuts Not Working
 
-1. 检查配置文件路径：`~/.config/byobu/.tmux.conf`
-2. 重新加载配置：按 `F5`
-3. 检查快捷键冲突
+1. Check configuration file path: `~/.config/byobu/.tmux.conf`
+2. Reload configuration: Press `F5`
+3. Check for shortcut conflicts
 
-### 7.3 颜色显示问题
+### 7.3 Color Display Issues
 
-1. 检查终端是否支持真彩色
-2. 调整颜色配置文件
+1. Check if terminal supports true color
+2. Adjust color configuration
 
-## 8. 下一步
+## 8. Next Steps
 
-1. 阅读 [详细配置指南](byobu-config.md)
-2. 了解 [Tmux 配置详解](tmux-config.md)
-3. 查看 [Kaku 功能对比](kaku-comparison.md)
-4. 自定义您的配置以适应工作流程
+1. Read [Detailed Configuration Guide](byobu-config.md)
+2. Understand [Tmux Configuration Details](tmux-config.md)
+3. View [Kaku Feature Comparison](kaku-comparison.md)
+4. Customize your configuration to fit your workflow
 
-## 9. 常用工具推荐
+## 9. Recommended Tools
 
-### 9.1 智能目录跳转
+### 9.1 Smart Directory Jump
 
 ```bash
-# 安装 z 命令
+# Install z command
 git clone https://github.com/rupa/z.git ~/z
 echo '. ~/z/z.sh' >> ~/.bashrc
 
-# 或使用 zoxide（更现代）
+# Or use zoxide (more modern)
 cargo install zoxide
 echo 'eval "$(zoxide init bash)"' >> ~/.bashrc
 ```
 
-### 9.2 美化提示符
+### 9.2 Beautify Prompt
 
 ```bash
-# 安装 starship
+# Install starship
 curl -sS https://starship.rs/install.sh | sh
 echo 'eval "$(starship init bash)"' >> ~/.bashrc
 ```
 
-### 9.3 Git 集成工具
+### 9.3 Git Integration Tools
 
 ```bash
-# 安装 lazygit（TUI Git 工具）
+# Install lazygit (TUI Git tool)
 brew install lazygit  # macOS
 sudo apt install lazygit  # Ubuntu/Debian
 
-# 安装 tig（文本模式 Git 浏览器）
+# Install tig (text mode Git browser)
 brew install tig
 sudo apt install tig
 ```
 
-## 10. 获取帮助
+## 10. Get Help
 
-- Byobu 文档: https://www.byobu.org/
-- Tmux 手册: `man tmux`
-- Byobu 快捷键: 按 `F1` 查看帮助
+- Byobu Documentation: https://www.byobu.org/
+- Tmux Manual: `man tmux`
+- Byobu Shortcuts: Press `F1` for help

@@ -1,34 +1,34 @@
-# Byobu Kaku 配置 - 深色主题
-# 类似 Kaku 的深色主题
+# Byobu Kaku Configuration - Dark Theme
+# Similar to Kaku's dark theme
 
-# 状态栏颜色（深色主题）
+# Status bar colors (dark theme)
 set -g status-style bg=black,fg=white
 
-# 当前窗口颜色
+# Current window color
 set -g window-status-current-style bg=white,fg=black
 
-# 其他窗口颜色
+# Other window colors
 set -g window-status-style bg=black,fg=white
 
-# 窗口边框颜色
+# Window border colors
 set -g pane-border-style fg=white
 set -g pane-active-border-style fg=green
 
-# 消息颜色
+# Message colors
 set -g message-style bg=black,fg=white
 
-# 命令行颜色
+# Command line colors
 set -g command-style bg=black,fg=white
 
-# 模式颜色（复制模式等）
+# Mode colors (copy mode, etc.)
 set -g mode-style bg=white,fg=black
 
-# 状态栏左侧样式
+# Status bar left style
 set -g status-left-style bg=black,fg=white
 
-# 状态栏右侧样式
+# Status bar right style
 set -g status-right-style bg=black,fg=white
 
-# 窗口状态格式（深色主题）
+# Window status format (dark theme)
 set -g window-status-format "#[fg=white,bg=black]#{window_index} #{b:pane_current_path}"
 set -g window-status-current-format "#[fg=black,bg=white]#{window_index} #{b:pane_current_path}*"

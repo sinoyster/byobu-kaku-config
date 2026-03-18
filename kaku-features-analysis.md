@@ -1,222 +1,222 @@
-# Kaku 功能分析与 Byobu 实现方案
+# Kaku Feature Analysis and Byobu Implementation Plan
 
-本文档分析 Kaku 的各项功能，并说明哪些可以在 Byobu 项目中实现。
+This document analyzes Kaku's features and explains which can be implemented in the Byobu project.
 
-## 📋 Kaku 功能列表
+## 📋 Kaku Feature List
 
-### 1. 核心终端功能（已在 Byobu 中实现）
+### 1. Core Terminal Features (Already Implemented in Byobu)
 
-| 功能 | Kaku 实现 | Byobu 实现 | 状态 |
+| Feature | Kaku Implementation | Byobu Implementation | Status |
 |------|-----------|------------|------|
-| 窗口路径显示 | ✅ 内置 | ✅ 已配置 | ✅ 完成 |
-| 面板分割 | ✅ 内置 | ✅ 已配置快捷键 | ✅ 完成 |
-| 鼠标支持 | ✅ 内置 | ✅ 已配置 | ✅ 完成 |
-| 标签页导航 | ✅ 内置 | ✅ 已配置快捷键 | ✅ 完成 |
-| 状态栏显示 | ✅ 内置 | ✅ 已配置 | ✅ 完成 |
+| Window path display | ✅ Built-in | ✅ Configured | ✅ Complete |
+| Panel split | ✅ Built-in | ✅ Shortcuts configured | ✅ Complete |
+| Mouse support | ✅ Built-in | ✅ Configured | ✅ Complete |
+| Tab navigation | ✅ Built-in | ✅ Shortcuts configured | ✅ Complete |
+| Status bar display | ✅ Built-in | ✅ Configured | ✅ Complete |
 
-### 2. 交互功能（部分已实现）
+### 2. Interactive Features (Partially Implemented)
 
-| 功能 | Kaku 快捷键 | Byobu 实现 | 状态 |
+| Feature | Kaku Shortcut | Byobu Implementation | Status |
 |------|-------------|------------|------|
-| 新建窗口/标签 | Cmd+T/N | F2 | ✅ 已实现 |
-| 关闭窗口 | Cmd+W | Ctrl+d | ✅ 已实现 |
-| 垂直分割 | Cmd+D | Ctrl+b v | ✅ 已实现 |
-| 水平分割 | Cmd+Shift+D | Ctrl+b s | ✅ 已实现 |
-| 切换面板 | Cmd+Opt+Arrows | Alt+方向键 | ✅ 已实现 |
-| 窗口导航 | Cmd+1-9 | Ctrl+1-9 | ✅ 已实现 |
-| 重新加载 | - | F5/Ctrl+r | ✅ 已实现 |
-| 智能跳转 (z) | z <dir> | 需安装 zoxide | ⚠️ 待实现 |
-| AI 辅助 | Cmd+Shift+A | ❌ 不支持 | ❌ 无法实现 |
+| New window/tab | Cmd+T/N | F2 | ✅ Implemented |
+| Close window | Cmd+W | Ctrl+d | ✅ Implemented |
+| Vertical split | Cmd+D | Ctrl+b v | ✅ Implemented |
+| Horizontal split | Cmd+Shift+D | Ctrl+b s | ✅ Implemented |
+| Switch panels | Cmd+Opt+Arrows | Alt+arrow keys | ✅ Implemented |
+| Window navigation | Cmd+1-9 | Ctrl+1-9 | ✅ Implemented |
+| Reload | - | F5/Ctrl+r | ✅ Implemented |
+| Smart jump (z) | z <dir> | Needs zoxide installation | ⚠️ To implement |
+| AI assistant | Cmd+Shift+A | ❌ Not supported | ❌ Cannot implement |
 
-### 3. 高级功能（可扩展实现）
+### 3. Advanced Features (Extensible Implementation)
 
-| 功能 | Kaku 实现 | Byobu 实现方案 | 优先级 |
+| Feature | Kaku Implementation | Byobu Implementation Plan | Priority |
 |------|-----------|----------------|--------|
-| 主题切换 | 内置 | 配置颜色文件 | 高 |
-| Git 集成 | 内置 | 状态栏显示分支 | 高 |
-| 会话管理 | 内置 | tmux 插件或脚本 | 中 |
-| 智能跳转 | 内置 z | 安装 zoxide | 高 |
-| 文件管理器 | Yazi 集成 | 可配置 yazi | 中 |
-| 命令行工具 | Lazygit 集成 | 可配置 lazygit | 中 |
-| AI 面板 | 内置 | 无法实现 | ❌ |
+| Theme switch | Built-in | Configure color files | High |
+| Git integration | Built-in | Status bar shows branch | High |
+| Session management | Built-in | Tmux plugins or scripts | Medium |
+| Smart jump | Built-in z | Install zoxide | High |
+| File manager | Yazi integration | Can configure yazi | Medium |
+| Command line tools | Lazygit integration | Can configure lazygit | Medium |
+| AI panel | Built-in | Cannot implement | ❌ |
 
-### 4. Kaku 特色功能分析
+### 4. Kaku Feature Analysis
 
-#### 4.1 AI 辅助功能
-- **Kaku**: 内置 AI 面板 (Cmd+Shift+A)，命令错误自动建议
-- **Byobu**: 无法直接实现，但可以集成外部 AI 工具
-- **建议**: 在文档中说明如何集成 AI 工具（如 Claude Code、Copilot CLI）
+#### 4.1 AI Assistant Features
+- **Kaku**: Built-in AI panel (Cmd+Shift+A), automatic command error suggestions
+- **Byobu**: Cannot directly implement, but can integrate external AI tools
+- **Suggestion**: Explain how to integrate AI tools in documentation (e.g., Claude Code, Copilot CLI)
 
-#### 4.2 智能跳转 (z 命令)
-- **Kaku**: 内置 z 命令，学习常用目录
-- **Byobu**: 可安装 zoxide（更现代的替代品）
-- **建议**: 在安装脚本中添加 zoxide 安装选项
+#### 4.2 Smart Jump (z command)
+- **Kaku**: Built-in z command, learns common directories
+- **Byobu**: Can install zoxide (more modern alternative)
+- **Suggestion**: Add zoxide installation option in installation script
 
-#### 4.3 文件管理器集成
-- **Kaku**: Yazi 文件管理器 (Cmd+Shift+Y)
-- **Byobu**: 可配置 yazi 或 ranger
-- **建议**: 在配置中添加 yazi 集成
+#### 4.3 File Manager Integration
+- **Kaku**: Yazi file manager (Cmd+Shift+Y)
+- **Byobu**: Can configure yazi or ranger
+- **Suggestion**: Add yazi integration in configuration
 
-#### 4.4 Git 集成
-- **Kaku**: Lazygit 集成 (Cmd+Shift+G)
-- **Byobu**: 可配置 lazygit 并设置快捷键
-- **建议**: 添加 lazygit 集成配置
+#### 4.4 Git Integration
+- **Kaku**: Lazygit integration (Cmd+Shift+G)
+- **Byobu**: Can configure lazygit and set shortcuts
+- **Suggestion**: Add lazygit integration configuration
 
-## 🔧 可实现的功能扩展
+## 🔧 Extensible Features
 
-### 1. 主题切换系统
+### 1. Theme Switching System
 
-**目标**: 实现类似 Kaku 的主题切换功能
+**Goal**: Implement theme switching functionality similar to Kaku
 
-**实现方案**:
-1. 创建多个颜色配置文件（dark.tmux, light.tmux）
-2. 添加主题切换脚本
-3. 在状态栏显示当前主题
+**Implementation Plan**:
+1. Create multiple color configuration files (dark.tmux, light.tmux)
+2. Add theme switching script
+3. Display current theme in status bar
 
-**配置文件结构**:
+**Configuration File Structure**:
 ```
 ~/.config/byobu/
-├── .tmux.conf          # 主配置
-├── color-dark.tmux     # 深色主题
-├── color-light.tmux    # 浅色主题
-├── theme-switch.sh     # 主题切换脚本
-└── statusrc            # 状态栏配置
+├── .tmux.conf          # Main configuration
+├── color-dark.tmux     # Dark theme
+├── color-light.tmux    # Light theme
+├── theme-switch.sh     # Theme switching script
+└── statusrc            # Status bar configuration
 ```
 
-### 2. Git 集成增强
+### 2. Git Integration Enhancement
 
-**目标**: 在状态栏显示 Git 信息
+**Goal**: Display Git information in status bar
 
-**实现方案**:
+**Implementation Plan**:
 ```tmux
-# 在状态栏显示 Git 分支
+# Display Git branch in status bar
 set -g status-right "#(git branch --show-current 2>/dev/null) | %H:%M %d-%b"
 
-# 或使用更复杂的 Git 状态
+# Or use more complex Git status
 set -g status-right "#(cd #{pane_current_path} && git rev-parse --abbrev-ref HEAD 2>/dev/null || echo 'none') | %H:%M"
 ```
 
-### 3. 智能跳转集成
+### 3. Smart Jump Integration
 
-**目标**: 集成 zoxide 实现智能目录跳转
+**Goal**: Integrate zoxide to achieve smart directory jump
 
-**实现方案**:
-1. 在安装脚本中添加 zoxide 安装选项
-2. 配置 zoxide 初始化
-3. 添加快捷键映射
+**Implementation Plan**:
+1. Add zoxide installation option in installation script
+2. Configure zoxide initialization
+3. Add shortcut mapping
 
-**安装脚本添加**:
+**Installation Script Addition**:
 ```bash
-# 安装 zoxide
+# Install zoxide
 if command -v cargo &> /dev/null; then
-    echo "安装 zoxide..."
+    echo "Installing zoxide..."
     cargo install zoxide
     echo 'eval "$(zoxide init bash)"' >> ~/.bashrc
 fi
 ```
 
-### 4. 会话管理
+### 4. Session Management
 
-**目标**: 实现会话保存和加载
+**Goal**: Implement session save and load
 
-**实现方案**:
+**Implementation Plan**:
 ```tmux
-# 保存会话
+# Save session
 bind-key S command-prompt -p "Save session as:" "run-shell 'tmux save-session ~/tmux-sessions/%1'"
 
-# 加载会话
+# Load session
 bind-key L command-prompt -p "Load session:" "run-shell 'tmux source-file ~/tmux-sessions/%1'"
 ```
 
-### 5. 文件管理器集成
+### 5. File Manager Integration
 
-**目标**: 集成 Yazi 文件管理器
+**Goal**: Integrate Yazi file manager
 
-**实现方案**:
-1. 在安装脚本中添加 yazi 安装选项
-2. 配置快捷键打开 yazi
-3. 设置 yazi 退出时返回当前目录
+**Implementation Plan**:
+1. Add yazi installation option in installation script
+2. Configure shortcut to open yazi
+3. Set yazi to return to current directory on exit
 
-**配置示例**:
+**Configuration Example**:
 ```tmux
-# 打开 Yazi 文件管理器
+# Open Yazi file manager
 bind-key y run-shell "yazi #{pane_current_path}"
 ```
 
-### 6. 命令行工具集成
+### 6. Command Line Tools Integration
 
-**目标**: 集成常用命令行工具
+**Goal**: Integrate common command line tools
 
-**工具列表**:
-- **Starship**: 美丽的提示符
+**Tool List**:
+- **Starship**: Beautiful prompt
 - **Lazygit**: Git TUI
-- **Delta**: Git diff 高亮
-- **Yazi**: 文件管理器
-- **Zoxide**: 智能跳转
+- **Delta**: Git diff highlight
+- **Yazi**: File manager
+- **Zoxide**: Smart jump
 
-## 📝 实现优先级
+## 📝 Implementation Priority
 
-### 高优先级（立即实现）
-1. ✅ 主题切换系统
-2. ✅ Git 集成增强
-3. ✅ 智能跳转集成（zoxide）
+### High Priority (Implement Immediately)
+1. ✅ Theme switching system
+2. ✅ Git integration enhancement
+3. ✅ Smart jump integration (zoxide)
 
-### 中优先级（后续实现）
-1. 会话管理
-2. 文件管理器集成
-3. 命令行工具集成
+### Medium Priority (Subsequent Implementation)
+1. Session management
+2. File manager integration
+3. Command line tools integration
 
-### 低优先级（可选实现）
-1. 更复杂的状态栏配置
-2. 插件管理系统
+### Low Priority (Optional Implementation)
+1. More complex status bar configuration
+2. Plugin management system
 
-## 🚀 实现计划
+## 🚀 Implementation Plan
 
-### 阶段 1: 主题切换系统
-- [ ] 创建深色/浅色主题配置文件
-- [ ] 添加主题切换脚本
-- [ ] 更新文档说明
+### Phase 1: Theme Switching System
+- [ ] Create dark/light theme configuration files
+- [ ] Add theme switching script
+- [ ] Update documentation
 
-### 阶段 2: Git 集成增强
-- [ ] 配置状态栏显示 Git 分支
-- [ ] 添加 Git 状态指示器
-- [ ] 集成 lazygit 快捷键
+### Phase 2: Git Integration Enhancement
+- [ ] Configure status bar to show Git branch
+- [ ] Add Git status indicator
+- [ ] Integrate lazygit shortcut
 
-### 阶段 3: 智能跳转集成
-- [ ] 更新安装脚本添加 zoxide
-- [ ] 配置 zoxide 初始化
-- [ ] 添加智能跳转快捷键
+### Phase 3: Smart Jump Integration
+- [ ] Update installation script to add zoxide
+- [ ] Configure zoxide initialization
+- [ ] Add smart jump shortcut
 
-### 阶段 4: 工具集成
-- [ ] 集成 Starship 提示符
-- [ ] 配置 Yazi 文件管理器
-- [ ] 添加 lazygit 集成
+### Phase 4: Tools Integration
+- [ ] Integrate Starship prompt
+- [ ] Configure Yazi file manager
+- [ ] Add lazygit integration
 
-## 📊 功能对比总结
+## 📊 Feature Comparison Summary
 
-| 功能类别 | Kaku | Byobu (当前) | Byobu (计划) |
+| Feature Category | Kaku | Byobu (Current) | Byobu (Planned) |
 |----------|------|--------------|--------------|
-| 路径显示 | ✅ | ✅ | ✅ |
-| 面板管理 | ✅ | ✅ | ✅ |
-| 鼠标支持 | ✅ | ✅ | ✅ |
-| 主题切换 | ✅ | ⚠️ | ✅ |
-| Git 集成 | ✅ | ⚠️ | ✅ |
-| 智能跳转 | ✅ | ⚠️ | ✅ |
-| AI 辅助 | ✅ | ❌ | ❌ |
-| 文件管理 | ✅ | ⚠️ | ✅ |
+| Path display | ✅ | ✅ | ✅ |
+| Panel management | ✅ | ✅ | ✅ |
+| Mouse support | ✅ | ✅ | ✅ |
+| Theme switch | ✅ | ⚠️ | ✅ |
+| Git integration | ✅ | ⚠️ | ✅ |
+| Smart jump | ✅ | ⚠️ | ✅ |
+| AI assistant | ✅ | ❌ | ❌ |
+| File management | ✅ | ⚠️ | ✅ |
 
-## 🎯 结论
+## 🎯 Conclusion
 
-Byobu 可以实现 Kaku 的大部分核心功能，包括：
-- ✅ 窗口路径显示
-- ✅ 面板分割和导航
-- ✅ 鼠标支持
-- ✅ 主题切换（需扩展）
-- ✅ Git 集成（需扩展）
-- ✅ 智能跳转（需安装 zoxide）
+Byobu can implement most of Kaku's core features, including:
+- ✅ Window path display
+- ✅ Panel split and navigation
+- ✅ Mouse support
+- ✅ Theme switching (needs expansion)
+- ✅ Git integration (needs expansion)
+- ✅ Smart jump (needs zoxide installation)
 
-无法实现的功能：
-- ❌ AI 辅助面板（需要终端模拟器级别支持）
-- ❌ 原生 macOS 集成（Byobu 是跨平台的）
+Features that cannot be implemented:
+- ❌ AI assistant panel (requires terminal emulator level support)
+- ❌ Native macOS integration (Byobu is cross-platform)
 
-通过扩展配置和集成外部工具，Byobu 可以提供类似 Kaku 的体验，特别适合 Linux/macOS 用户。
+By expanding configuration and integrating external tools, Byobu can provide a similar experience to Kaku, especially suitable for Linux/macOS users.

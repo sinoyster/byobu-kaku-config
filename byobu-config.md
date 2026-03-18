@@ -1,241 +1,241 @@
-# Byobu 配置详解
+# Byobu Configuration Details
 
-本文档详细说明 Byobu 的配置文件结构和如何配置显示当前路径功能。
+This document details the Byobu configuration file structure and how to configure the current path display feature.
 
-## 1. Byobu 配置文件结构
+## 1. Byobu Configuration File Structure
 
-### 1.1 配置文件位置
+### 1.1 Configuration File Locations
 
-Byobu 的配置文件位于以下位置：
+Byobu configuration files are located at:
 
 ```
-~/.config/byobu/          # 用户配置目录（XDG 标准）
-~/.byobu/                 # 用户配置目录（传统位置）
-/usr/share/byobu/         # 系统配置目录
+~/.config/byobu/          # User configuration directory (XDG standard)
+~/.byobu/                 # User configuration directory (traditional location)
+/usr/share/byobu/         # System configuration directory
 ```
 
-### 1.2 主要配置文件
+### 1.2 Main Configuration Files
 
-| 文件 | 描述 |
+| File | Description |
 |------|------|
-| `.tmux.conf` | Tmux 配置文件（主要配置） |
-| `statusrc` | 状态栏显示配置 |
-| `color.tmux` | 颜色配置 |
-| `datetime.tmux` | 日期时间配置 |
-| `keybindings.tmux` | 快捷键配置 |
-| `profile.tmux` | 配置文件 |
+| `.tmux.conf` | Tmux configuration file (main configuration) |
+| `statusrc` | Status bar display configuration |
+| `color.tmux` | Color configuration |
+| `datetime.tmux` | Date/time configuration |
+| `keybindings.tmux` | Shortcut configuration |
+| `profile.tmux` | Profile configuration |
 
-## 2. Byobu 后端选择
+## 2. Byobu Backend Selection
 
-### 2.1 查看当前后端
+### 2.1 View Current Backend
 
 ```bash
 byobu-select-backend
 ```
 
-### 2.2 切换到 tmux 后端
+### 2.2 Switch to tmux Backend
 
 ```bash
 byobu-select-backend tmux
 ```
 
-### 2.3 切换到 screen 后端
+### 2.3 Switch to screen Backend
 
 ```bash
 byobu-select-backend screen
 ```
 
-**注意：** 本配置主要针对 tmux 后端。
+**Note:** This configuration is primarily for tmux backend.
 
-## 3. 配置显示当前路径
+## 3. Configuring Current Path Display
 
-### 3.1 创建用户配置文件
+### 3.1 Create User Configuration File
 
 ```bash
-# 创建配置目录（如果不存在）
+# Create configuration directory (if it doesn't exist)
 mkdir -p ~/.config/byobu
 
-# 创建 tmux 配置文件
+# Create tmux configuration file
 touch ~/.config/byobu/.tmux.conf
 ```
 
-### 3.2 基础路径显示配置
+### 3.2 Basic Path Display Configuration
 
-将以下内容添加到 `~/.config/byobu/.tmux.conf`：
+Add the following to `~/.config/byobu/.tmux.conf`:
 
 ```tmux
-# 启用自动重命名窗口
+# Enable automatic window renaming
 set -g automatic-rename on
 
-# 设置窗口自动重命名格式（显示当前目录 basename）
+# Set window automatic rename format (show current directory basename)
 set -g automatic-rename-format "#{b:pane_current_path}"
 
-# 更新窗口状态格式
+# Update window status format
 set -g window-status-current-format "#{window_index} #{b:pane_current_path}*"
 set -g window-status-format "#{window_index} #{b:pane_current_path}"
 
-# 设置状态栏更新间隔（秒）
+# Set status bar update interval (seconds)
 set -g status-interval 5
 ```
 
-### 3.3 高级路径显示配置
+### 3.3 Advanced Path Display Configuration
 
 ```tmux
-# 替换家目录为 ~
+# Replace home directory with ~
 set -g window-status-format "#{window_index} #{s|$HOME|~|:pane_current_path}"
 
-# 限制路径长度
+# Limit path length
 set -g window-status-format "#{window_index} #{=|-24|…;s|$HOME|~|:pane_current_path}"
 
-# 在状态栏显示当前路径
+# Display current path in status bar
 set -g status-left '#{pane_current_path} '
 ```
 
-## 4. 快捷键配置
+## 4. Shortcut Configuration
 
-### 4.1 基础快捷键
+### 4.1 Basic Shortcuts
 
-Byobu 默认使用功能键（F1-F12）作为快捷键：
+Byobu uses function keys (F1-F12) as default shortcuts:
 
-| 快捷键 | 功能 |
+| Shortcut | Function |
 |--------|------|
-| F2 | 新建窗口 |
-| F3/F4 | 上一个/下一个窗口 |
-| F6 | 断开/重连会话 |
-| F7 | 历史滚动 |
-| F8 | 重命名窗口 |
-| F9 | 配置菜单 |
-| F12 | 锁定屏幕 |
+| F2 | New window |
+| F3/F4 | Previous/Next window |
+| F6 | Disconnect/Reconnect session |
+| F7 | History scroll |
+| F8 | Rename window |
+| F9 | Configuration menu |
+| F12 | Lock screen |
 
-### 4.2 自定义快捷键
+### 4.2 Custom Shortcuts
 
-在 `~/.config/byobu/.tmux.conf` 中添加：
+Add to `~/.config/byobu/.tmux.conf`:
 
 ```tmux
-# 分割面板（垂直/水平）
+# Split panel (vertical/horizontal)
 bind-key v split-window -h -c "#{pane_current_path}"
 bind-key s split-window -v -c "#{pane_current_path}"
 
-# 面板导航
+# Panel navigation
 bind-key -n M-Left select-pane -L
 bind-key -n M-Right select-pane -R
 bind-key -n M-Up select-pane -U
 bind-key -n M-Down select-pane -D
 
-# 窗口导航
+# Window navigation
 bind-key -n C-PageUp previous-window
 bind-key -n C-PageDown next-window
 
-# 重新加载配置
+# Reload configuration
 bind-key r source-file ~/.config/byobu/.tmux.conf \; display-message "Config reloaded!"
 ```
 
-## 5. 状态栏配置
+## 5. Status Bar Configuration
 
-### 5.1 查看状态栏配置
+### 5.1 View Status Bar Configuration
 
 ```bash
-# 查看当前状态栏配置
+# View current status bar configuration
 cat ~/.config/byobu/status
 
-# 查看状态栏脚本
+# View status bar scripts
 ls /usr/share/byobu/status/
 ```
 
-### 5.2 自定义状态栏显示
+### 5.2 Custom Status Bar Display
 
-编辑 `~/.config/byobu/status`：
+Edit `~/.config/byobu/status`:
 
 ```bash
-# Tmux 状态栏左侧显示内容
+# Tmux status bar left side display
 tmux_left="logo #distro release #arch session"
 
-# Tmux 状态栏右侧显示内容
+# Tmux status bar right side display
 tmux_right="#network #disk_io #custom #entropy raid reboot_required updates_available #apport #services #mail #users uptime #fan_speed #cpu_temp #battery #wifi_quality #processes #packages load_average cpu_count cpu_freq memory #swap disk #whoami #hostname #ip_address #time_utc date time"
 ```
 
-### 5.3 添加自定义状态项
+### 5.3 Add Custom Status Items
 
-创建自定义状态脚本：
+Create custom status script:
 
 ```bash
-# 创建自定义状态脚本目录
+# Create custom status script directory
 mkdir -p ~/.config/byobu/status
 
-# 创建自定义状态脚本
+# Create custom status script
 cat > ~/.config/byobu/status/custom << 'EOF'
 #!/bin/bash
-# 自定义状态显示：当前路径
+# Custom status display: current path
 echo "$(pwd)"
 EOF
 
 chmod +x ~/.config/byobu/status/custom
 ```
 
-## 6. 颜色配置
+## 6. Color Configuration
 
-### 6.1 查看颜色配置
+### 6.1 View Color Configuration
 
 ```bash
 cat ~/.config/byobu/color.tmux
 ```
 
-### 6.2 自定义颜色
+### 6.2 Custom Colors
 
-编辑 `~/.config/byobu/color.tmux`：
+Edit `~/.config/byobu/color.tmux`:
 
 ```tmux
-# 状态栏颜色
+# Status bar color
 set -g status-style bg=black,fg=white
 
-# 当前窗口颜色
+# Current window color
 set -g window-status-current-style bg=white,fg=black
 
-# 窗口边框颜色
+# Window border color
 set -g pane-border-style fg=white
 set -g pane-active-border-style fg=green
 ```
 
-## 7. 配置生效
+## 7. Applying Configuration
 
-### 7.1 重新加载配置
+### 7.1 Reload Configuration
 
-在 Byobu 会话中：
+In Byobu session:
 
-1. 按 `F5` 重新加载配置
-2. 或按 `Ctrl + r`（如果配置了该快捷键）
-3. 或退出并重新启动 Byobu
+1. Press `F5` to reload configuration
+2. Or press `Ctrl + r` (if configured)
+3. Or exit and restart Byobu
 
-### 7.2 验证配置
+### 7.2 Verify Configuration
 
 ```bash
-# 检查 tmux 配置是否加载
+# Check if tmux configuration is loaded
 tmux show-options -g | grep automatic-rename
 
-# 检查窗口状态格式
+# Check window status format
 tmux show-options -gw window-status-format
 ```
 
-## 8. 故障排除
+## 8. Troubleshooting
 
-### 8.1 配置不生效
+### 8.1 Configuration Not Taking Effect
 
-1. 检查配置文件路径是否正确
-2. 确认使用的是 tmux backend
-3. 重新加载配置或重启 Byobu
+1. Check if configuration file path is correct
+2. Confirm using tmux backend
+3. Reload configuration or restart Byobu
 
-### 8.2 快捷键冲突
+### 8.2 Shortcut Conflicts
 
-1. 检查系统快捷键是否冲突
-2. 在 `~/.config/byobu/.tmux.conf` 中自定义快捷键
+1. Check for system shortcut conflicts
+2. Customize shortcuts in `~/.config/byobu/.tmux.conf`
 
-### 8.3 颜色显示问题
+### 8.3 Color Display Issues
 
-1. 检查终端是否支持真彩色
-2. 调整颜色配置
+1. Check if terminal supports true color
+2. Adjust color configuration
 
-## 9. 参考链接
+## 9. Reference Links
 
-- [Byobu 官方文档](https://www.byobu.org/)
+- [Byobu Official Documentation](https://www.byobu.org/)
 - [Byobu GitHub](https://github.com/dustinkirkland/byobu)
-- [Tmux 手册页](https://man7.org/linux/man-pages/man1/tmux.1.html)
+- [Tmux Manual Page](https://man7.org/linux/man-pages/man1/tmux.1.html)

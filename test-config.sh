@@ -1,54 +1,54 @@
 #!/bin/bash
-# 测试 Byobu 配置是否生效
+# Test if Byobu configuration is effective
 
-echo "🔍 测试 Byobu 配置..."
+echo "🔍 Testing Byobu configuration..."
 
-# 检查配置文件是否存在
+# Check if configuration file exists
 if [ -f ~/.config/byobu/.tmux.conf ]; then
-    echo "✅ 配置文件存在: ~/.config/byobu/.tmux.conf"
+    echo "✅ Configuration file exists: ~/.config/byobu/.tmux.conf"
 else
-    echo "❌ 配置文件不存在"
+    echo "❌ Configuration file does not exist"
     exit 1
 fi
 
-# 检查配置文件内容
+# Check configuration file content
 echo ""
-echo "📄 配置文件内容:"
+echo "📄 Configuration file content:"
 cat ~/.config/byobu/.tmux.conf
 
 echo ""
-echo "🔍 检查关键配置:"
+echo "🔍 Checking key configurations:"
 
-# 检查自动重命名格式
+# Check automatic rename format
 if grep -q "automatic-rename-format" ~/.config/byobu/.tmux.conf; then
-    echo "✅ 自动重命名格式已配置"
+    echo "✅ Automatic rename format configured"
 else
-    echo "❌ 自动重命名格式未配置"
+    echo "❌ Automatic rename format not configured"
 fi
 
-# 检查窗口状态格式
+# Check window status format
 if grep -q "window-status-current-format" ~/.config/byobu/.tmux.conf; then
-    echo "✅ 窗口状态格式已配置"
+    echo "✅ Window status format configured"
 else
-    echo "❌ 窗口状态格式未配置"
+    echo "❌ Window status format not configured"
 fi
 
-# 检查鼠标支持
+# Check mouse support
 if grep -q "mouse on" ~/.config/byobu/.tmux.conf; then
-    echo "✅ 鼠标支持已启用"
+    echo "✅ Mouse support enabled"
 else
-    echo "❌ 鼠标支持未启用"
+    echo "❌ Mouse support not enabled"
 fi
 
 echo ""
-echo "🔧 测试方法:"
-echo "1. 启动 Byobu: byobu"
-echo "2. 导航到不同目录: cd /var/log"
-echo "3. 查看窗口标题是否显示目录名"
-echo "4. 按 F5 重新加载配置"
-echo "5. 测试快捷键: Alt + 方向键切换面板"
+echo "🔧 Testing methods:"
+echo "1. Launch Byobu: byobu"
+echo "2. Navigate to different directories: cd /var/log"
+echo "3. Check if window titles display directory names"
+echo "4. Press F5 to reload configuration"
+echo "5. Test shortcuts: Alt + arrow keys to switch panels"
 
 echo ""
-echo "📖 如果配置未生效，请查看:"
-echo "  - quickstart.md: 快速开始指南"
-echo "  - byobu-config.md: 详细配置说明"
+echo "📖 If configuration is not effective, please see:"
+echo "  - quickstart.md: Quick start guide"
+echo "  - byobu-config.md: Detailed configuration guide"

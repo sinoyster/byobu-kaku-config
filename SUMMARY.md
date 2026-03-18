@@ -1,128 +1,128 @@
-# 项目总结
+# Project Summary
 
-## 🎯 项目目标
+## 🎯 Project Goals
 
-将 Byobu 配置成类似 [Kaku](https://github.com/tw93/Kaku) 的功能，主要实现在各个 buffer/windows 中显示当前路径。
+Configure Byobu to have similar functionality to [Kaku](https://github.com/tw93/Kaku), mainly implementing current path display in各个 buffer/windows.
 
-## ✅ 已完成的工作
+## ✅ Completed Work
 
-### 1. 配置文件
-- ✅ `~/.config/byobu/.tmux.conf` - 用户配置文件（已应用）
-- ✅ `.tmux.conf` - 项目配置文件（可复制使用）
+### 1. Configuration Files
+- ✅ `~/.config/byobu/.tmux.conf` - User configuration file (applied)
+- ✅ `.tmux.conf` - Project configuration file (can be copied)
 
-### 2. 文档
-- ✅ `README.md` - 项目概述和快速开始
-- ✅ `quickstart.md` - 5分钟快速开始指南
-- ✅ `byobu-config.md` - Byobu 详细配置说明
-- ✅ `tmux-config.md` - Tmux 配置详解
-- ✅ `kaku-comparison.md` - Kaku 功能对比
-- ✅ `troubleshooting.md` - 故障排除指南
-- ✅ `SUMMARY.md` - 项目总结（本文件）
+### 2. Documentation
+- ✅ `README.md` - Project overview and quick start
+- ✅ `quickstart.md` - 5-minute quick start guide
+- ✅ `byobu-config.md` - Byobu detailed configuration explanation
+- ✅ `tmux-config.md` - Tmux configuration details
+- ✅ `kaku-comparison.md` - Kaku feature comparison
+- ✅ `troubleshooting.md` - Troubleshooting guide
+- ✅ `SUMMARY.md` - Project summary (this file)
 
-### 3. 脚本
-- ✅ `install.sh` - 自动安装脚本
-- ✅ `test-config.sh` - 配置测试脚本
-- ✅ `verify.sh` - 配置验证脚本
+### 3. Scripts
+- ✅ `install.sh` - Automatic installation script
+- ✅ `test-config.sh` - Configuration test script
+- ✅ `verify.sh` - Configuration verification script
 
-## 🎯 实现的功能
+## 🎯 Implemented Features
 
-### 窗口路径显示
-- ✅ 窗口标题自动显示当前目录名称（basename）
-- ✅ 状态栏更新间隔设置（5秒）
-- ✅ 支持路径格式化（替换 ~、限制长度等）
+### Window Path Display
+- ✅ Window title automatically displays current directory name (basename)
+- ✅ Status bar update interval set (5 seconds)
+- ✅ Supports path formatting (replace ~, limit length, etc.)
 
-### 交互功能（类似 Kaku）
-- ✅ 面板分割快捷键（v: 垂直, s: 水平）
-- ✅ 面板导航（Alt + 方向键）
-- ✅ 窗口导航（Ctrl + PageUp/PageDown、Ctrl + 1-9）
-- ✅ 鼠标支持（点击、拖动、滚轮）
+### Interactive Features (Similar to Kaku)
+- ✅ Panel split shortcuts (v: vertical, s: horizontal)
+- ✅ Panel navigation (Alt + arrow keys)
+- ✅ Window navigation (Ctrl + PageUp/PageDown, Ctrl + 1-9)
+- ✅ Mouse support (click, drag, scroll)
 
-### 配置管理
-- ✅ 自动重载配置（Ctrl + r）
-- ✅ 备份现有配置
-- ✅ 一键安装脚本
+### Configuration Management
+- ✅ Auto-reload configuration (Ctrl + r)
+- ✅ Backup existing configuration
+- ✅ One-click installation script
 
-## 🔧 快捷键映射
+## 🔧 Shortcut Mapping
 
-| 功能 | Kaku 快捷键 | Byobu 快捷键 |
+| Function | Kaku Shortcut | Byobu Shortcut |
 |------|-------------|--------------|
-| 新建窗口 | `Cmd + N` | `F2` |
-| 关闭窗口 | `Cmd + W` | `Ctrl + d` 或 `x` |
-| 垂直分割 | `Cmd + D` | `Ctrl + b` 然后 `v` |
-| 水平分割 | `Cmd + Shift + D` | `Ctrl + b` 然后 `s` |
-| 切换面板 | `Cmd + Opt + Arrows` | `Alt + 方向键` |
-| 窗口导航 | `Cmd + 1-9` | `Ctrl + 1-9` |
-| 重新加载 | - | `F5` 或 `Ctrl + r` |
+| New window | `Cmd + N` | `F2` |
+| Close window | `Cmd + W` | `Ctrl + d` or `x` |
+| Vertical split | `Cmd + D` | `Ctrl + b` then `v` |
+| Horizontal split | `Cmd + Shift + D` | `Ctrl + b` then `s` |
+| Switch panels | `Cmd + Opt + Arrows` | `Alt + arrow keys` |
+| Window navigation | `Cmd + 1-9` | `Ctrl + 1-9` |
+| Reload | - | `F5` or `Ctrl + r` |
 
-## 📊 配置文件结构
+## 📊 Configuration File Structure
 
 ```
 ~/projects/byobu-kaku-config/
-├── README.md                  # 项目概述和快速开始
-├── SUMMARY.md                 # 项目总结（本文件）
-├── quickstart.md              # 5分钟快速开始指南
-├── byobu-config.md            # Byobu 详细配置说明
-├── tmux-config.md             # Tmux 配置详解
-├── kaku-comparison.md         # Kaku 功能对比
-├── troubleshooting.md         # 故障排除指南
-├── .tmux.conf                 # 主配置文件（可直接使用）
-├── install.sh                 # 自动安装脚本
-├── test-config.sh             # 配置测试脚本
-├── verify.sh                  # 配置验证脚本
-├── LICENSE                    # 许可证
-└── .gitignore                 # Git 忽略文件
+├── README.md                  # Project overview and quick start
+├── SUMMARY.md                 # Project summary (this file)
+├── quickstart.md              # 5-minute quick start guide
+├── byobu-config.md            # Byobu detailed configuration explanation
+├── tmux-config.md             # Tmux configuration details
+├── kaku-comparison.md         # Kaku feature comparison
+├── troubleshooting.md         # Troubleshooting guide
+├── .tmux.conf                 # Main configuration file (can be used directly)
+├── install.sh                 # Automatic installation script
+├── test-config.sh             # Configuration test script
+├── verify.sh                  # Configuration verification script
+├── LICENSE                    # License
+└── .gitignore                 # Git ignore file
 ```
 
-## 🚀 使用方法
+## 🚀 Usage Methods
 
-### 快速安装
+### Quick Installation
 ```bash
 cd ~/projects/byobu-kaku-config
 ./install.sh
 ```
 
-### 验证配置
+### Verify Configuration
 ```bash
 cd ~/projects/byobu-kaku-config
 ./verify.sh
 ```
 
-### 测试配置
+### Test Configuration
 ```bash
 cd ~/projects/byobu-kaku-config
 ./test-config.sh
 ```
 
-## 🧪 测试步骤
+## 🧪 Test Steps
 
-1. 启动 Byobu：`byobu`
-2. 导航到不同目录：`cd /var/log`、`cd /etc`、`cd ~`
-3. 查看窗口标题是否显示目录名
-4. 测试快捷键：`Alt + 方向键`切换面板
-5. 按 `F5` 重新加载配置
+1. Start Byobu: `byobu`
+2. Navigate to different directories: `cd /var/log`, `cd /etc`, `cd ~`
+3. Check if window title displays directory name
+4. Test shortcuts: `Alt + arrow keys` to switch panels
+5. Press `F5` to reload configuration
 
-## 📝 故障排除
+## 📝 Troubleshooting
 
-如果配置未生效：
+If configuration doesn't take effect:
 
-1. 运行验证脚本：`./verify.sh`
-2. 查看故障排除指南：`troubleshooting.md`
-3. 检查 Tmux 版本：`tmux -V`（需要 2.3+）
-4. 重新加载配置：在 Byobu 中按 `F5`
+1. Run verification script: `./verify.sh`
+2. View troubleshooting guide: `troubleshooting.md`
+3. Check Tmux version: `tmux -V` (needs 2.3+)
+4. Reload configuration: In Byobu, press `F5`
 
-## 🔮 未来扩展
+## 🔮 Future Extensions
 
-- [ ] 添加 Starship 提示符集成
-- [ ] 添加 z/zoxide 智能跳转
-- [ ] 添加主题切换功能
-- [ ] 添加更多 Kaku 特色功能
+- [ ] Add Starship prompt integration
+- [ ] Add z/zoxide smart jump
+- [ ] Add theme switching function
+- [ ] Add more Kaku特色 features
 
-## 📚 参考资源
+## 📚 Reference Resources
 
 - [Kaku GitHub](https://github.com/tw93/Kaku)
-- [Byobu 官方文档](https://www.byobu.org/)
-- [Tmux 官方文档](https://github.com/tmux/tmux/wiki)
+- [Byobu Official Documentation](https://www.byobu.org/)
+- [Tmux Official Documentation](https://github.com/tmux/tmux/wiki)
 
-## 📄 许可证
+## 📄 License
 
 MIT License

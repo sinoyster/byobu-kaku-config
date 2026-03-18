@@ -1,126 +1,126 @@
-# Byobu Kaku 配置功能总结
+# Byobu Kaku Configuration Features Summary
 
-## 🎯 项目目标
-将 Byobu 配置成类似 Kaku (WezTerm 终端) 的功能体验。
+## 🎯 Project Goals
+Configure Byobu to have a similar feature experience to Kaku (WezTerm terminal).
 
-## ✨ 已实现功能
+## ✨ Implemented Features
 
-### 核心功能
-- ✅ **窗口路径显示** - 自动在窗口标题显示当前目录
-- ✅ **面板分割** - 垂直/水平分割快捷键（v/s）
-- ✅ **面板导航** - Alt + 方向键切换面板
-- ✅ **窗口导航** - Ctrl + 1-9 或 Ctrl + PageUp/PageDown
-- ✅ **鼠标支持** - 点击、拖动、滚轮支持
-- ✅ **自动重载** - 按 F5 或 Ctrl + r 重新加载配置
+### Core Features
+- ✅ **Window path display** - Automatically display current directory in window title
+- ✅ **Panel split** - Vertical/horizontal split shortcuts (v/s)
+- ✅ **Panel navigation** - Alt + arrow keys to switch panels
+- ✅ **Window navigation** - Ctrl + 1-9 or Ctrl + PageUp/PageDown
+- ✅ **Mouse support** - Click, drag, scroll support
+- ✅ **Auto reload** - Press F5 or Ctrl + r to reload configuration
 
-### 扩展功能
-- ✅ **主题切换系统** - 深色/浅色主题（按 T 键切换）
-- ✅ **Git 集成** - 状态栏显示当前 Git 分支
-- ✅ **智能跳转** - 集成 zoxide 实现快速目录跳转
-- ✅ **工具集成** - Lazygit、Yazi 快捷键支持
+### Extended Features
+- ✅ **Theme switching system** - Dark/light theme (press T to switch)
+- ✅ **Git integration** - Status bar shows current Git branch
+- ✅ **Smart jump** - Integrate zoxide for fast directory jumping
+- ✅ **Tool integration** - Lazygit, Yazi shortcut support
 
-## 📁 文件结构
+## 📁 File Structure
 
 ```
 ~/projects/byobu-kaku-config/
-├── .tmux.conf                 # 主配置文件
-├── color-dark.tmux           # 深色主题
-├── color-light.tmux          # 浅色主题
-├── theme-switch.sh           # 主题切换脚本
-├── install.sh                # 基础安装脚本
-├── install-extended.sh       # 扩展安装脚本
-├── test-config.sh            # 配置测试脚本
+├── .tmux.conf                 # Main configuration file
+├── color-dark.tmux           # Dark theme
+├── color-light.tmux          # Light theme
+├── theme-switch.sh           # Theme switching script
+├── install.sh                # Basic installation script
+├── install-extended.sh       # Extended installation script
+├── test-config.sh            # Configuration test script
 └── 文档文件
-    ├── README.md             # 项目概述
-    ├── quickstart.md         # 快速开始
-    ├── kaku-comparison.md    # Kaku 功能对比
-    ├── kaku-features-analysis.md  # 功能分析
-    ├── extension-plan.md     # 扩展计划
-    └── FEATURES.md           # 本文件
+    ├── README.md             # Project overview
+    ├── quickstart.md         # Quick start
+    ├── kaku-comparison.md    # Kaku feature comparison
+    ├── kaku-features-analysis.md  # Feature analysis
+    ├── extension-plan.md     # Extension plan
+    └── FEATURES.md           # This file
 ```
 
-## 🚀 快速开始
+## 🚀 Quick Start
 
-### 基础安装
+### Basic Installation
 ```bash
 cd ~/projects/byobu-kaku-config
 ./install.sh
 ```
 
-### 扩展安装（推荐）
+### Extended Installation (Recommended)
 ```bash
 cd ~/projects/byobu-kaku-config
 ./install-extended.sh
 ```
 
-## 🌐 平台支持
+## 🌐 Platform Support
 
-### 远程 SSH 登录
-- ✅ 支持远程 SSH 连接
-- ✅ 断开连接后会话保持
-- ✅ 重新连接后自动恢复
+### Remote SSH Login
+- ✅ Supports remote SSH connections
+- ✅ Session remains after disconnect
+- ✅ Auto-restore after reconnection
 
 ### WSL (Windows Subsystem for Linux)
-- ✅ 在 WSL (Ubuntu/Debian) 中完美运行
-- ✅ 提供 Linux 终端体验
-- ✅ 支持 Windows 文件系统访问
+- ✅ Runs perfectly in WSL (Ubuntu/Debian)
+- ✅ Provides Linux terminal experience
+- ✅ Supports Windows file system access
 
-**WSL 配置步骤：**
-1. 安装 WSL (Ubuntu)：
+**WSL Configuration Steps:**
+1. Install WSL (Ubuntu):
    ```powershell
    wsl --install -d Ubuntu
    ```
-2. 打开 WSL 终端
-3. 安装 Byobu：
+2. Open WSL terminal
+3. Install Byobu:
    ```bash
    sudo apt update
    sudo apt install byobu
    ```
-4. 克隆并配置本项目：
+4. Clone and configure this project:
    ```bash
    git clone https://github.com/yourusername/byobu-kaku-config.git
    cd byobu-kaku-config
    ./install.sh
    ```
 
-## 🔧 快捷键列表
+## 🔧 Shortcut List
 
-| 功能 | 快捷键 |
+| Function | Shortcut |
 |------|--------|
-| 新建窗口 | F2 |
-| 垂直分割 | Ctrl+b 然后 v |
-| 水平分割 | Ctrl+b 然后 s |
-| 切换面板 | Alt + 方向键 |
-| 窗口导航 | Ctrl + 1-9 |
-| 重新加载 | F5 或 Ctrl+r |
-| 主题切换 | T |
-| 打开 Lazygit | g |
-| 打开 Yazi | y |
+| New window | F2 |
+| Vertical split | Ctrl+b then v |
+| Horizontal split | Ctrl+b then s |
+| Switch panels | Alt + arrow keys |
+| Window navigation | Ctrl + 1-9 |
+| Reload | F5 or Ctrl+r |
+| Theme switch | T |
+| Open Lazygit | g |
+| Open Yazi | y |
 
-## 🎨 主题切换
+## 🎨 Theme Switching
 
-按 `T` 键切换深色/浅色主题：
-- 深色主题：黑色背景，白色文字
-- 浅色主题：白色背景，黑色文字
+Press `T` key to switch dark/light theme:
+- Dark theme: Black background, white text
+- Light theme: White background, black text
 
-## 📊 Kaku 功能对比
+## 📊 Kaku Feature Comparison
 
-| 功能 | Kaku | Byobu (当前) |
+| Feature | Kaku | Byobu (Current) |
 |------|------|--------------|
-| 路径显示 | ✅ | ✅ |
-| 面板管理 | ✅ | ✅ |
-| 主题切换 | ✅ | ✅ |
-| Git 集成 | ✅ | ✅ |
-| 智能跳转 | ✅ | ✅ (需安装 zoxide) |
-| AI 辅助 | ✅ | ❌ |
+| Path display | ✅ | ✅ |
+| Panel management | ✅ | ✅ |
+| Theme switching | ✅ | ✅ |
+| Git integration | ✅ | ✅ |
+| Smart jump | ✅ | ✅ (needs zoxide installation) |
+| AI assistant | ✅ | ❌ |
 
-## 🎯 总结
+## 🎯 Summary
 
-Byobu Kaku 配置实现了 Kaku 的大部分核心功能，包括：
-- 窗口路径显示
-- 面板分割和导航
-- 主题切换系统
-- Git 集成
-- 智能跳转
+Byobu Kaku configuration implements most of Kaku's core features, including:
+- Window path display
+- Panel split and navigation
+- Theme switching system
+- Git integration
+- Smart jump
 
-唯一无法实现的是 AI 辅助功能（需要终端模拟器级别支持）。
+The only feature that cannot be implemented is AI assistant functionality (requires terminal emulator level support).

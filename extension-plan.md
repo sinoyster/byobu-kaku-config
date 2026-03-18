@@ -1,34 +1,34 @@
-# Byobu Kaku 配置扩展计划
+# Byobu Kaku Configuration Extension Plan
 
-本文档详细说明如何扩展 Byobu 配置以实现更多 Kaku 功能。
+This document details how to extend Byobu configuration to implement more Kaku features.
 
-## 🎯 扩展目标
+## 🎯 Extension Goals
 
-在现有基础上增加：
-1. 主题切换系统（深色/浅色）
-2. Git 集成增强
-3. 智能跳转（zoxide）
-4. 命令行工具集成
+Add on existing basis:
+1. Theme switching system (dark/light)
+2. Git integration enhancement
+3. Smart jump (zoxide)
+4. Command line tools integration
 
-## 📁 文件结构扩展
+## 📁 File Structure Extension
 
 ```
 ~/projects/byobu-kaku-config/
-├── .tmux.conf                 # 主配置文件（已存在）
-├── color-dark.tmux           # 深色主题（新增）
-├── color-light.tmux          # 浅色主题（新增）
-├── theme-switch.sh           # 主题切换脚本（新增）
-├── install-extended.sh       # 扩展安装脚本（新增）
-└── tools-config.md           # 工具集成说明（新增）
+├── .tmux.conf                 # Main configuration file (existing)
+├── color-dark.tmux           # Dark theme (new)
+├── color-light.tmux          # Light theme (new)
+├── theme-switch.sh           # Theme switching script (new)
+├── install-extended.sh       # Extended installation script (new)
+└── tools-config.md           # Tools integration documentation (new)
 ```
 
-## 🎨 1. 主题切换系统
+## 🎨 1. Theme Switching System
 
-### 1.1 创建深色主题配置
+### 1.1 Create Dark Theme Configuration
 
-创建 `color-dark.tmux`：
+Create `color-dark.tmux`:
 ```tmux
-# 深色主题配置
+# Dark theme configuration
 set -g status-style bg=black,fg=white
 set -g window-status-current-style bg=white,fg=black
 set -g pane-border-style fg=white
@@ -36,11 +36,11 @@ set -g pane-active-border-style fg=green
 set -g message-style bg=black,fg=white
 ```
 
-### 1.2 创建浅色主题配置
+### 1.2 Create Light Theme Configuration
 
-创建 `color-light.tmux`：
+Create `color-light.tmux`:
 ```tmux
-# 浅色主题配置
+# Light theme configuration
 set -g status-style bg=white,fg=black
 set -g window-status-current-style bg=black,fg=white
 set -g pane-border-style fg=black
@@ -48,23 +48,23 @@ set -g pane-active-border-style fg=blue
 set -g message-style bg=white,fg=black
 ```
 
-### 1.3 创建主题切换脚本
+### 1.3 Create Theme Switching Script
 
-创建 `theme-switch.sh`：
+Create `theme-switch.sh`:
 ```bash
 #!/bin/bash
-# 主题切换脚本
+# Theme switching script
 
 THEME_FILE="$HOME/.config/byobu/current-theme"
 
 if [ "$1" = "dark" ]; then
     echo "dark" > "$THEME_FILE"
     cp ~/.config/byobu/color-dark.tmux ~/.config/byobu/color.tmux
-    echo "切换到深色主题"
+    echo "Switched to dark theme"
 elif [ "$1" = "light" ]; then
     echo "light" > "$THEME_FILE"
     cp ~/.config/byobu/color-light.tmux ~/.config/byobu/color.tmux
-    echo "切换到浅色主题"
+    echo "Switched to light theme"
 elif [ "$1" = "toggle" ]; then
     CURRENT=$(cat "$THEME_FILE" 2>/dev/null || echo "dark")
     if [ "$CURRENT" = "dark" ]; then
@@ -73,63 +73,63 @@ elif [ "$1" = "toggle" ]; then
         "$0" dark
     fi
 else
-    echo "用法: $0 [dark|light|toggle]"
-    echo "当前主题: $(cat "$THEME_FILE" 2>/dev/null || echo 'dark')"
+    echo "Usage: $0 [dark|light|toggle]"
+    echo "Current theme: $(cat "$THEME_FILE" 2>/dev/null || echo 'dark')"
 fi
 ```
 
-### 1.4 在 .tmux.conf 中集成主题
+### 1.4 Integrate Theme in .tmux.conf
 
-在 `.tmux.conf` 中添加：
+Add to `.tmux.conf`:
 ```tmux
-# 加载颜色配置
+# Load color configuration
 source-file ~/.config/byobu/color.tmux
 
-# 主题切换快捷键
+# Theme switch shortcut
 bind-key T run-shell "~/.config/byobu/theme-switch.sh toggle"
 ```
 
-## 🔧 2. Git 集成增强
+## 🔧 2. Git Integration Enhancement
 
-### 2.1 状态栏 Git 显示
+### 2.1 Status Bar Git Display
 
-在 `.tmux.conf` 中添加：
+Add to `.tmux.conf`:
 ```tmux
-# 显示 Git 分支和状态
+# Display Git branch and status
 set -g status-right "#(cd #{pane_current_path} && git rev-parse --abbrev-ref HEAD 2>/dev/null || echo 'none') | %H:%M %d-%b"
 
-# 或者使用更详细的 Git 状态
+# Or use more detailed Git status
 set -g status-right "#(cd #{pane_current_path} && git status --porcelain 2>/dev/null | wc -l | awk '{if($1>0) print \"*\"; else print \"\"}') #(cd #{pane_current_path} && git rev-parse --abbrev-ref HEAD 2>/dev/null || echo 'none') | %H:%M"
 ```
 
-### 2.2 Lazygit 集成
+### 2.2 Lazygit Integration
 
-添加 Lazygit 快捷键：
+Add Lazygit shortcut:
 ```tmux
-# 打开 Lazygit
+# Open Lazygit
 bind-key g run-shell "lazygit"
 ```
 
-## 🧭 3. 智能跳转集成
+## 🧭 3. Smart Jump Integration
 
-### 3.1 安装 zoxide
+### 3.1 Install zoxide
 
-在安装脚本中添加：
+Add in installation script:
 ```bash
-# 安装 zoxide（如果未安装）
+# Install zoxide (if not installed)
 if ! command -v zoxide &> /dev/null; then
-    echo "安装 zoxide..."
+    echo "Installing zoxide..."
     if command -v cargo &> /dev/null; then
         cargo install zoxide
     elif command -v brew &> /dev/null; then
         brew install zoxide
     elif command -v apt &> /dev/null; then
-        # 需要先安装 rust
+        # Need to install rust first
         curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
         cargo install zoxide
     fi
-    
-    # 添加到 shell 配置
+
+    # Add to shell configuration
     if [ -f ~/.bashrc ]; then
         echo 'eval "$(zoxide init bash)"' >> ~/.bashrc
     fi
@@ -139,74 +139,74 @@ if ! command -v zoxide &> /dev/null; then
 fi
 ```
 
-### 3.2 配置 zoxide 初始化
+### 3.2 Configure zoxide Initialization
 
-在 `.tmux.conf` 中添加：
+Add to `.tmux.conf`:
 ```tmux
-# zoxide 初始化（在 shell 中）
+# zoxide initialization (in shell)
 set -g default-shell "/bin/bash"
 set -g default-command "exec bash -c 'eval \"$(zoxide init bash)\"; bash'"
 ```
 
-## 🛠️ 4. 工具集成
+## 🛠️ 4. Tools Integration
 
-### 4.1 Starship 提示符
+### 4.1 Starship Prompt
 
-安装 Starship：
+Install Starship:
 ```bash
 curl -sS https://starship.rs/install.sh | sh
 ```
 
-配置 Starship：
+Configure Starship:
 ```bash
-# 在 ~/.bashrc 或 ~/.zshrc 中添加
+# Add to ~/.bashrc or ~/.zshrc
 eval "$(starship init bash)"
 ```
 
-### 4.2 Yazi 文件管理器
+### 4.2 Yazi File Manager
 
-添加 Yazi 快捷键：
+Add Yazi shortcut:
 ```tmux
-# 打开 Yazi 文件管理器
+# Open Yazi file manager
 bind-key y run-shell "yazi"
 ```
 
-## 📦 5. 扩展安装脚本
+## 📦 5. Extended Installation Script
 
-创建 `install-extended.sh`：
+Create `install-extended.sh`:
 ```bash
 #!/bin/bash
-# 扩展安装脚本
+# Extended installation script
 
 set -e
 
-echo "🚀 开始扩展安装..."
+echo "🚀 Starting extended installation..."
 
-# 检查目录
+# Check directory
 if [ ! -f "README.md" ]; then
-    echo "❌ 请在配置目录中运行此脚本"
+    echo "❌ Please run this script in the configuration directory"
     exit 1
 fi
 
-# 创建配置目录
+# Create configuration directory
 mkdir -p ~/.config/byobu
 
-# 复制主题文件
-echo "📋 复制主题配置文件..."
+# Copy theme files
+echo "📋 Copying theme configuration files..."
 cp color-dark.tmux ~/.config/byobu/
 cp color-light.tmux ~/.config/byobu/
 
-# 设置默认主题
+# Set default theme
 if [ ! -f ~/.config/byobu/current-theme ]; then
     echo "dark" > ~/.config/byobu/current-theme
     cp color-dark.tmux ~/.config/byobu/color.tmux
 fi
 
-# 复制主配置
+# Copy main configuration
 cp .tmux.conf ~/.config/byobu/.tmux.conf
 
-# 安装 zoxide
-echo "🔧 安装智能跳转工具..."
+# Install zoxide
+echo "🔧 Installing smart jump tool..."
 if ! command -v zoxide &> /dev/null; then
     if command -v cargo &> /dev/null; then
         cargo install zoxide
@@ -215,104 +215,104 @@ if ! command -v zoxide &> /dev/null; then
     fi
 fi
 
-# 配置 zoxide
+# Configure zoxide
 if [ -f ~/.bashrc ]; then
     if ! grep -q "zoxide init" ~/.bashrc; then
         echo 'eval "$(zoxide init bash)"' >> ~/.bashrc
     fi
 fi
 
-echo "✅ 扩展安装完成！"
+echo "✅ Extended installation complete!"
 echo ""
-echo "功能列表："
-echo "  ✓ 深色/浅色主题切换"
-echo "  ✓ Git 集成增强"
-echo "  ✓ 智能跳转 (zoxide)"
+echo "Feature list:"
+echo "  ✓ Dark/light theme switching"
+echo "  ✓ Git integration enhancement"
+echo "  ✓ Smart jump (zoxide)"
 echo ""
-echo "快捷键："
-echo "  T - 切换主题"
-echo "  g - 打开 Lazygit"
-echo "  y - 打开 Yazi"
+echo "Shortcuts:"
+echo "  T - Switch theme"
+echo "  g - Open Lazygit"
+echo "  y - Open Yazi"
 ```
 
-## 📋 6. 文档更新
+## 📋 6. Documentation Update
 
-### 6.1 更新 README.md
+### 6.1 Update README.md
 
-添加扩展功能说明：
+Add extension feature description:
 ```markdown
-## ✨ 扩展功能
+## ✨ Extension Features
 
-### 主题切换
-- 按 `T` 切换深色/浅色主题
-- 支持自动保存当前主题
+### Theme Switching
+- Press `T` to switch dark/light theme
+- Supports automatic saving of current theme
 
-### Git 集成
-- 状态栏显示当前 Git 分支
-- 按 `g` 打开 Lazygit
+### Git Integration
+- Status bar shows current Git branch
+- Press `g` to open Lazygit
 
-### 智能跳转
-- 使用 `z <目录>` 快速跳转
-- 使用 `z -l` 列出常用目录
+### Smart Jump
+- Use `z <directory>` to quickly jump
+- Use `z -l` to list common directories
 
-### 文件管理
-- 按 `y` 打开 Yazi 文件管理器
+### File Management
+- Press `y` to open Yazi file manager
 ```
 
-### 6.2 创建 tools-config.md
+### 6.2 Create tools-config.md
 
-创建工具集成说明文档。
+Create tools integration documentation.
 
-## 🚀 实施步骤
+## 🚀 Implementation Steps
 
-### 阶段 1: 创建主题系统
-1. 创建 `color-dark.tmux`
-2. 创建 `color-light.tmux`
-3. 创建 `theme-switch.sh`
-4. 更新 `.tmux.conf`
+### Phase 1: Create Theme System
+1. Create `color-dark.tmux`
+2. Create `color-light.tmux`
+3. Create `theme-switch.sh`
+4. Update `.tmux.conf`
 
-### 阶段 2: Git 集成
-1. 更新状态栏配置
-2. 添加 Lazygit 快捷键
-3. 测试 Git 显示
+### Phase 2: Git Integration
+1. Update status bar configuration
+2. Add Lazygit shortcut
+3. Test Git display
 
-### 阶段 3: 智能跳转
-1. 更新安装脚本
-2. 添加 zoxide 安装
-3. 配置 shell 初始化
+### Phase 3: Smart Jump
+1. Update installation script
+2. Add zoxide installation
+3. Configure shell initialization
 
-### 阶段 4: 工具集成
-1. 添加 Starship 配置
-2. 添加 Yazi 快捷键
-3. 更新文档
+### Phase 4: Tools Integration
+1. Add Starship configuration
+2. Add Yazi shortcut
+3. Update documentation
 
-## 🧪 测试计划
+## 🧪 Test Plan
 
-### 功能测试
-1. [ ] 主题切换功能
-2. [ ] Git 分支显示
-3. [ ] zoxide 跳转
-4. [ ] Lazygit 启动
-5. [ ] Yazi 启动
+### Functional Testing
+1. [ ] Theme switching function
+2. [ ] Git branch display
+3. [ ] zoxide jump
+4. [ ] Lazygit launch
+5. [ ] Yazi launch
 
-### 兼容性测试
+### Compatibility Testing
 1. [ ] Ubuntu/Debian
 2. [ ] macOS
 3. [ ] CentOS/RHEL
 
-## 📝 注意事项
+## 📝 Notes
 
-1. **zoxide 安装**：需要 Rust 环境，macOS 用户可使用 Homebrew
-2. **主题切换**：需要重新加载 tmux 配置（按 F5）
-3. **Git 集成**：需要在 Git 仓库中才能显示分支
-4. **工具安装**：部分工具需要手动安装（如 Lazygit、Yazi）
+1. **zoxide installation**: Requires Rust environment, macOS users can use Homebrew
+2. **Theme switching**: Need to reload tmux configuration (press F5)
+3. **Git integration**: Need to be in Git repository to display branch
+4. **Tool installation**: Some tools need manual installation (e.g., Lazygit, Yazi)
 
-## 🎯 总结
+## 🎯 Summary
 
-通过以上扩展，Byobu Kaku 配置将实现：
-- ✅ 主题切换系统
-- ✅ Git 集成增强
-- ✅ 智能跳转功能
-- ✅ 常用工具集成
+Through the above extensions, Byobu Kaku configuration will implement:
+- ✅ Theme switching system
+- ✅ Git integration enhancement
+- ✅ Smart jump functionality
+- ✅ Common tool integration
 
-这些功能将使 Byobu 更接近 Kaku 的使用体验，特别适合 Linux/macOS 用户。
+These features will make Byobu closer to Kaku's user experience, especially suitable for Linux/macOS users.

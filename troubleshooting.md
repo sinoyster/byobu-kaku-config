@@ -1,246 +1,246 @@
-# 故障排除指南
+# Troubleshooting Guide
 
-本文档帮助您解决 Byobu 配置未生效的问题。
+This document helps you resolve issues with Byobu configuration not taking effect.
 
-## 1. 常见问题
+## 1. Common Problems
 
-### 1.1 配置未生效
+### 1.1 Configuration Not Taking Effect
 
-**症状：** 窗口标题仍然显示命令名称（如 `zsh`、`vim`），而不是当前目录。
+**Symptoms:** Window title still shows command name (e.g., `zsh`, `vim`), not current directory.
 
-**可能原因：**
-1. 配置文件未正确加载
-2. 系统配置覆盖了用户配置
-3. Tmux 版本过低
-4. 配置未重新加载
+**Possible Causes:**
+1. Configuration file not loading correctly
+2. System configuration overriding user configuration
+3. Tmux version too low
+4. Configuration not reloaded
 
-**解决方案：**
+**Solutions:**
 
-#### 步骤 1：检查配置文件
+#### Step 1: Check Configuration File
 
 ```bash
-# 检查配置文件是否存在
+# Check if configuration file exists
 ls -la ~/.config/byobu/.tmux.conf
 
-# 检查配置文件内容
+# Check configuration file content
 cat ~/.config/byobu/.tmux.conf
 ```
 
-#### 步骤 2：检查 Tmux 版本
+#### Step 2: Check Tmux Version
 
 ```bash
 tmux -V
 ```
 
-**要求：** Tmux 2.3 或更高版本
+**Requirement:** Tmux 2.3 or higher
 
-#### 步骤 3：重新加载配置
+#### Step 3: Reload Configuration
 
-在 Byobu 会话中：
-1. 按 `F5` 重新加载配置
-2. 或按 `Ctrl + b` 然后 `:` 输入 `source-file ~/.config/byobu/.tmux.conf`
+In Byobu session:
+1. Press `F5` to reload configuration
+2. Or press `Ctrl + b` then `:` enter `source-file ~/.config/byobu/.tmux.conf`
 
-#### 步骤 4：检查配置是否加载
+#### Step 4: Check if Configuration is Loaded
 
-在 Byobu 会话中：
-1. 按 `Ctrl + b` 然后 `:` 进入命令模式
-2. 输入：`show-options -g automatic-rename-format`
-3. 应该显示：`automatic-rename-format "#{b:pane_current_path}"`
+In Byobu session:
+1. Press `Ctrl + b` then `:` to enter command mode
+2. Enter: `show-options -g automatic-rename-format`
+3. Should display: `automatic-rename-format "#{b:pane_current_path}"`
 
-### 1.2 快捷键无效
+### 1.2 Shortcuts Not Working
 
-**症状：** Alt + 方向键无法切换面板。
+**Symptoms:** Alt + arrow keys cannot switch panels.
 
-**解决方案：**
+**Solutions:**
 
-#### 检查终端设置
+#### Check Terminal Settings
 
-1. 确保终端支持 Alt 键组合
-2. 在终端设置中检查 Alt 键映射
+1. Ensure terminal supports Alt key combinations
+2. Check Alt key mapping in terminal settings
 
-#### 测试快捷键
+#### Test Shortcuts
 
-在 Byobu 中：
-1. 按 `Ctrl + b` 然后 `:` 进入命令模式
-2. 输入：`list-keys`
-3. 查找 M-Left、M-Right 等快捷键
+In Byobu:
+1. Press `Ctrl + b` then `:` to enter command mode
+2. Enter: `list-keys`
+3. Look for M-Left, M-Right, etc. shortcuts
 
-### 1.3 鼠标支持无效
+### 1.3 Mouse Support Not Working
 
-**症状：** 无法通过鼠标点击切换面板或调整大小。
+**Symptoms:** Cannot switch panels or adjust size with mouse clicks.
 
-**解决方案：**
+**Solutions:**
 
-#### 检查鼠标设置
+#### Check Mouse Settings
 
-在 Byobu 会话中：
-1. 按 `Ctrl + b` 然后 `:` 进入命令模式
-2. 输入：`show-options -g mouse`
-3. 应该显示：`mouse on`
+In Byobu session:
+1. Press `Ctrl + b` then `:` to enter command mode
+2. Enter: `show-options -g mouse`
+3. Should display: `mouse on`
 
-#### 启用鼠标支持
+#### Enable Mouse Support
 
-如果未启用，在 `~/.config/byobu/.tmux.conf` 中添加：
+If not enabled, add to `~/.config/byobu/.tmux.conf`:
 ```tmux
 set -g mouse on
 ```
 
-## 2. 高级故障排除
+## 2. Advanced Troubleshooting
 
-### 2.1 检查配置加载顺序
+### 2.1 Check Configuration Loading Order
 
-Byobu 的配置加载顺序：
-1. `/usr/share/byobu/profiles/tmux`（系统配置）
-2. `~/.config/byobu/.tmux.conf`（用户配置）
+Byobu configuration loading order:
+1. `/usr/share/byobu/profiles/tmux` (system configuration)
+2. `~/.config/byobu/.tmux.conf` (user configuration)
 
-用户配置应该覆盖系统配置，但有时系统配置会优先加载。
+User configuration should override system configuration, but sometimes system configuration loads first.
 
-### 2.2 强制覆盖系统配置
+### 2.2 Force Override System Configuration
 
-如果系统配置覆盖了用户配置，可以使用以下方法：
+If system configuration overrides user configuration, use:
 
-#### 方法 1：使用 set-window-option
+#### Method 1: Use set-window-option
 
 ```tmux
 set-window-option -g automatic-rename-format "#{b:pane_current_path}"
 ```
 
-#### 方法 2：在配置文件末尾添加
+#### Method 2: Add at End of Configuration File
 
-将配置添加到 `~/.config/byobu/.tmux.conf` 的末尾：
+Add configuration to end of `~/.config/byobu/.tmux.conf`:
 
 ```tmux
-# 强制设置（在系统配置之后）
+# Force set (after system configuration)
 set-window-option -g automatic-rename-format "#{b:pane_current_path}"
 set-window-option -g window-status-current-format "#{window_index} #{b:pane_current_path}*"
 set-window-option -g window-status-format "#{window_index} #{b:pane_current_path}"
 ```
 
-### 2.3 检查 Tmux 会话
+### 2.3 Check Tmux Session
 
-#### 查看当前会话
+#### View Current Session
 
 ```bash
-# 在终端中（非 Byobu）
+# In terminal (not Byobu)
 tmux list-sessions
 ```
 
-#### 杀死所有 Tmux 会话
+#### Kill All Tmux Sessions
 
 ```bash
-# 谨慎使用！会关闭所有 tmux 会话
+# Use with caution! Will close all tmux sessions
 tmux kill-server
 ```
 
-#### 重新启动 Byobu
+#### Restart Byobu
 
 ```bash
-# 退出 Byobu（在 Byobu 中按 Ctrl + b 然后 d）
-# 然后重新启动
+# Exit Byobu (in Byobu press Ctrl + b then d)
+# Then restart
 byobu
 ```
 
-## 3. 测试配置
+## 3. Test Configuration
 
-### 3.1 启动测试会话
+### 3.1 Start Test Session
 
 ```bash
-# 启动新的 Byobu 会话
+# Start new Byobu session
 byobu
 
-# 或者启动测试会话
+# Or start test session
 byobu-tmux new-session -s test
 ```
 
-### 3.2 验证路径显示
+### 3.2 Verify Path Display
 
-1. 创建新窗口（按 `F2`）
-2. 导航到不同目录：
+1. Create new window (press `F2`)
+2. Navigate to different directories:
    ```bash
    cd /var/log
    cd /etc
    cd ~
    ```
-3. 查看窗口标题是否显示目录名
+3. Check if window title displays directory name
 
-### 3.3 测试快捷键
+### 3.3 Test Shortcuts
 
-| 快捷键 | 功能 | 测试方法 |
+| Shortcut | Function | Test Method |
 |--------|------|----------|
-| `Alt + 方向键` | 切换面板 | 按 Alt + Left/Right/Up/Down |
-| `Ctrl + PageUp/PageDown` | 切换窗口 | 按 Ctrl + PageUp/PageDown |
-| `F5` | 重新加载配置 | 按 F5 |
-| `Ctrl + b` 然后 `v` | 垂直分割 | 先按 Ctrl+b，然后按 v |
-| `Ctrl + b` 然后 `s` | 水平分割 | 先按 Ctrl+b，然后按 s |
+| `Alt + arrow keys` | Switch panels | Press Alt + Left/Right/Up/Down |
+| `Ctrl + PageUp/PageDown` | Switch windows | Press Ctrl + PageUp/PageDown |
+| `F5` | Reload configuration | Press F5 |
+| `Ctrl + b` then `v` | Vertical split | Press Ctrl+b, then v |
+| `Ctrl + b` then `s` | Horizontal split | Press Ctrl+b, then s |
 
-## 4. 日志和调试
+## 4. Logs and Debugging
 
-### 4.1 查看 Tmux 日志
+### 4.1 View Tmux Logs
 
 ```bash
-# 启动 Tmux 时启用日志
+# Start Tmux with logging enabled
 tmux -vv new-session
 
-# 日志文件通常在 /tmp/tmux-*
+# Log files usually in /tmp/tmux-*
 ```
 
-### 4.2 检查 Tmux 选项
+### 4.2 Check Tmux Options
 
-在 Byobu 会话中：
-1. 按 `Ctrl + b` 然后 `:` 进入命令模式
-2. 输入以下命令检查配置：
+In Byobu session:
+1. Press `Ctrl + b` then `:` to enter command mode
+2. Enter following commands to check configuration:
 
 ```tmux
-# 检查自动重命名
+# Check automatic rename
 show-options -g automatic-rename
 show-options -g automatic-rename-format
 
-# 检查窗口状态格式
+# Check window status format
 show-options -gw window-status-format
 show-options -gw window-status-current-format
 
-# 检查鼠标设置
+# Check mouse settings
 show-options -g mouse
 
-# 列出所有绑定键
+# List all bound keys
 list-keys
 ```
 
-## 5. 常见错误消息
+## 5. Common Error Messages
 
 ### 5.1 "no server running"
 
-**错误：** `no server running on /tmp/tmux-1001/default`
+**Error:** `no server running on /tmp/tmux-1001/default`
 
-**原因：** 没有运行中的 Tmux 服务器
+**Cause:** No running Tmux server
 
-**解决：** 启动 Byobu：`byobu`
+**Solution:** Start Byobu: `byobu`
 
 ### 5.2 "bad option"
 
-**错误：** `bad option: automatic-rename-format`
+**Error:** `bad option: automatic-rename-format`
 
-**原因：** Tmux 版本过低
+**Cause:** Tmux version too low
 
-**解决：** 升级 Tmux 到 2.3+ 版本
+**Solution:** Upgrade Tmux to 2.3+ version
 
 ### 5.3 "not a valid option"
 
-**错误：** `not a valid option: window-status-current-format`
+**Error:** `not a valid option: window-status-current-format`
 
-**原因：** Tmux 版本过低
+**Cause:** Tmux version too low
 
-**解决：** 升级 Tmux 到 2.3+ 版本
+**Solution:** Upgrade Tmux to 2.3+ version
 
-## 6. 系统特定问题
+## 6. System-Specific Issues
 
 ### 6.1 Ubuntu/Debian
 
 ```bash
-# 检查 Tmux 版本
+# Check Tmux version
 tmux -V
 
-# 如果版本过低，安装最新版本
+# If version is too low, install latest version
 sudo apt update
 sudo apt install tmux
 ```
@@ -248,28 +248,28 @@ sudo apt install tmux
 ### 6.2 CentOS/RHEL
 
 ```bash
-# 检查 Tmux 版本
+# Check Tmux version
 tmux -V
 
-# 如果版本过低，需要编译安装
-# 参考：https://github.com/tmux/tmux/wiki/Installing
+# If version is too low, need to compile and install
+# Reference: https://github.com/tmux/tmux/wiki/Installing
 ```
 
 ### 6.3 macOS
 
 ```bash
-# 使用 Homebrew 安装最新 Tmux
+# Install latest Tmux using Homebrew
 brew install tmux
 
-# 检查版本
+# Check version
 tmux -V
 ```
 
-## 7. 获取帮助
+## 7. Get Help
 
-如果以上方法都无法解决问题：
+If above methods cannot solve the problem:
 
-1. 查看 Byobu 文档：https://www.byobu.org/
-2. 查看 Tmux 文档：https://github.com/tmux/tmux/wiki
-3. 在 GitHub 提交 Issue
-4. 在 Stack Overflow 提问
+1. View Byobu documentation: https://www.byobu.org/
+2. View Tmux documentation: https://github.com/tmux/tmux/wiki
+3. Submit Issue on GitHub
+4. Ask on Stack Overflow
