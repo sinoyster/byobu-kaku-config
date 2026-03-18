@@ -128,6 +128,27 @@ bind-key -n C-PageDown next-window
 - ✅ 备份现有配置
 - ✅ 一键安装脚本
 
+### 扩展功能（扩展安装）
+- ✅ 主题切换系统（深色/浅色）
+- ✅ Git 集成增强（状态栏显示分支）
+- ✅ 智能跳转（zoxide 集成）
+- ✅ 工具集成快捷键（Lazygit、Yazi）
+
+## 🚀 扩展安装
+
+使用扩展安装脚本安装更多功能：
+
+```bash
+cd ~/projects/byobu-kaku-config
+./install-extended.sh
+```
+
+扩展功能包括：
+- 🎨 深色/浅色主题切换（按 `T` 键）
+- 🔧 Git 集成（状态栏显示当前分支）
+- 🧭 智能跳转（使用 `z <目录>` 快速跳转）
+- 🛠️ 工具集成快捷键（`g` - Lazygit, `y` - Yazi）
+
 ## 📖 文档结构
 
 ```
@@ -137,9 +158,15 @@ bind-key -n C-PageDown next-window
 ├── byobu-config.md            # Byobu 详细配置说明
 ├── tmux-config.md             # Tmux 配置详解
 ├── kaku-comparison.md         # Kaku 功能对比
+├── kaku-features-analysis.md  # Kaku 功能分析
+├── extension-plan.md          # 扩展计划说明
 ├── troubleshooting.md         # 故障排除指南
 ├── .tmux.conf                 # 主配置文件（可直接使用）
+├── color-dark.tmux            # 深色主题配置
+├── color-light.tmux           # 浅色主题配置
+├── theme-switch.sh            # 主题切换脚本
 ├── install.sh                 # 自动安装脚本
+├── install-extended.sh        # 扩展安装脚本
 ├── test-config.sh             # 配置测试脚本
 ├── LICENSE                    # 许可证
 └── .gitignore                 # Git 忽略文件
@@ -147,6 +174,7 @@ bind-key -n C-PageDown next-window
 
 ## 🔧 快捷键映射
 
+### 基础快捷键
 | 功能 | Kaku 快捷键 | Byobu 快捷键 |
 |------|-------------|--------------|
 | 新建窗口 | `Cmd + N` | `F2` |
@@ -156,6 +184,15 @@ bind-key -n C-PageDown next-window
 | 切换面板 | `Cmd + Opt + Arrows` | `Alt + 方向键` |
 | 窗口导航 | `Cmd + 1-9` | `Ctrl + 1-9` |
 | 重新加载 | - | `F5` 或 `Ctrl + r` |
+
+### 扩展功能快捷键
+| 功能 | Kaku 快捷键 | Byobu 快捷键 | 说明 |
+|------|-------------|--------------|------|
+| 主题切换 | - | `T` | 切换深色/浅色主题 |
+| Git 集成 | - | 状态栏显示 | 自动显示当前分支 |
+| 智能跳转 | `z <dir>` | 需要 zoxide | `z <目录>` 快速跳转 |
+| Lazygit | `Cmd + Shift + G` | `g` | 打开 Lazygit |
+| Yazi | `Cmd + Shift + Y` | `y` | 打开 Yazi 文件管理器 |
 
 ## 📚 详细配置说明
 
