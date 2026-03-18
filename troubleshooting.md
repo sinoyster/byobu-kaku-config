@@ -232,6 +232,42 @@ list-keys
 
 **Solution:** Upgrade Tmux to 2.3+ version
 
+### 5.4 "unknown command: left-of" or "invalid option: command-style"
+
+**Error 1:** `unknown command: left-of`
+
+**Cause:** Invalid swap-pane syntax. The `{left-of}` and `{right-of}` syntax is not valid in tmux 3.0+.
+
+**Solution:** Update swap-pane commands to use -U/-D flags:
+
+```tmux
+# OLD (incorrect):
+bind-key -n C-M-Left swap-pane -s {left-of}
+bind-key -n C-M-Right swap-pane -s {right-of}
+
+# NEW (correct):
+bind-key -n C-M-Left swap-pane -U  # Swap with pane above
+bind-key -n C-M-Right swap-pane -D  # Swap with pane below
+```
+
+**Error 2:** `invalid option: command-style`
+
+**Cause:** The `command-style` option is not supported in all tmux versions.
+
+**Solution:** Remove `command-style` from color configuration files:
+
+```tmux
+# Remove this line from color-dark.tmux and color-light.tmux:
+# set -g command-style bg=black,fg=white
+```
+
+The `message-style` option provides similar functionality and is supported:
+
+```tmux
+# Keep message-style instead:
+set -g message-style bg=black,fg=white
+```
+
 ## 6. System-Specific Issues
 
 ### 6.1 Ubuntu/Debian

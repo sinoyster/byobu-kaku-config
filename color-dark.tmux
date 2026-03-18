@@ -17,9 +17,6 @@ set -g pane-active-border-style fg=green
 # Message colors
 set -g message-style bg=black,fg=white
 
-# Command line colors
-set -g command-style bg=black,fg=white
-
 # Mode colors (copy mode, etc.)
 set -g mode-style bg=white,fg=black
 

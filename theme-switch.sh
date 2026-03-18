@@ -39,10 +39,10 @@ set_theme() {
     # Save theme setting
     echo "$theme" > "$THEME_FILE"
 
-    # Copy corresponding theme configuration
+    # Copy corresponding theme configuration (to color-theme.tmux to avoid conflicts)
     if [ "$theme" = "dark" ]; then
         if [ -f "$CONFIG_DIR/color-dark.tmux" ]; then
-            cp "$CONFIG_DIR/color-dark.tmux" "$CONFIG_DIR/color.tmux"
+            cp "$CONFIG_DIR/color-dark.tmux" "$CONFIG_DIR/color-theme.tmux"
             echo "✅ Switched to dark theme"
         else
             echo "❌ Dark theme configuration file does not exist"
@@ -50,7 +50,7 @@ set_theme() {
         fi
     elif [ "$theme" = "light" ]; then
         if [ -f "$CONFIG_DIR/color-light.tmux" ]; then
-            cp "$CONFIG_DIR/color-light.tmux" "$CONFIG_DIR/color.tmux"
+            cp "$CONFIG_DIR/color-light.tmux" "$CONFIG_DIR/color-theme.tmux"
             echo "✅ Switched to light theme"
         else
             echo "❌ Light theme configuration file does not exist"

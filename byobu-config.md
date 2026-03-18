@@ -154,7 +154,65 @@ tmux_left="logo #distro release #arch session"
 tmux_right="#network #disk_io #custom #entropy raid reboot_required updates_available #apport #services #mail #users uptime #fan_speed #cpu_temp #battery #wifi_quality #processes #packages load_average cpu_count cpu_freq memory #swap disk #whoami #hostname #ip_address #time_utc date time"
 ```
 
-### 5.3 Add Custom Status Items
+### 5.3 Status Bar Comparison: Custom vs Default
+
+**Custom Configuration (This Project):**
+
+| Position | Content | Description |
+|----------|---------|-------------|
+| Left | `[Manjaro]` or `[Manjaro] hostname` | OS distribution icon/name, plus hostname if SSH |
+| Right | `HH:MM DD-Mon-YY` | Simple date and time display |
+
+**Default Byobu Configuration:**
+
+| Position | Content | Description |
+|----------|---------|-------------|
+| Left | `〣 26.0.3` | Byobu logo + kernel release version |
+| Right | `1! 4d20h 0.35 12x1.8GHz 46.7G 11% 864G 55% ...` | Session indicator, uptime, load, CPU count/freq, memory, swap, disk, user, hostname, IP, time |
+
+**Key Differences:**
+- **Custom**: Minimalist, focuses on essential info (OS logo, hostname when SSH, time)
+- **Default**: Rich information display including system metrics (uptime, load, CPU, memory, disk, network)
+
+**Switching Between Configurations:**
+
+To use default Byobu status bar instead of custom:
+
+```bash
+# In ~/.config/byobu/.tmux.conf, replace status-left and status-right:
+
+# Use byobu's built-in status (default)
+set -g status-left '#(byobu-status tmux_left)'
+set -g status-right '#(byobu-status tmux_right)'$BYOBU_DATE$BYOBU_TIME
+
+# Or customize byobu status elements (edit /usr/share/byobu/status/status)
+# Common elements:
+#   logo          - Byobu logo symbol (〣)
+#   #distro       - Linux distribution name
+#   release       - Kernel release version
+#   #arch         - System architecture
+#   session       - Session indicator
+#   network       - Network connection status
+#   uptime        - System uptime
+#   load_average  - CPU load average
+#   memory        - Memory usage
+#   disk          - Disk usage
+#   #whoami       - Current username
+#   #hostname     - Hostname (always shown)
+#   #ip_address   - IP address
+#   date, time    - Date and time
+```
+
+**Status-left SSH Detection:**
+
+This configuration automatically detects SSH connections and displays hostname when connected remotely:
+
+```tmux
+# Shows [Manjaro] on local, [Manjaro] hostname when SSH'd
+set -g status-left '#(if [ -n "$SSH_CLIENT" ] || [ -n "$SSH_CONNECTION" ]; then echo "[$BYOBU_DISTRO] #h"; else echo "[$BYOBU_DISTRO]"; fi) '
+```
+
+### 5.4 Add Custom Status Items
 
 Create custom status script:
 

@@ -68,12 +68,13 @@ This configuration works perfectly for:
 
 ## ✨ Features
 
-*   **Path Display**: Window titles show current directory.
+*   **Path Display**: Window titles show current directory basename.
+*   **Status Bar**: Shows OS logo/distro (left) and time (right).
+*   **SSH Detection**: Auto-shows hostname in status-left when connected via SSH.
 *   **Panel Management**: Split vertically (`v`) / horizontally (`s`).
 *   **Navigation**: Alt+Arrows for panels, Ctrl+1-9 for windows.
 *   **Mouse Support**: Click, drag, scroll.
 *   **Theme Switching**: Toggle Dark/Light themes (Press `T`).
-*   **Git Integration**: Show branch in status bar.
 *   **Smart Jump**: Use `z` command (via zoxide) for directory jumping.
 
 ## 🛠️ Extended Installation
@@ -110,9 +111,11 @@ For extra features (themes, zoxide, tools):
 ## 📖 Documentation
 
 *   [Quick Start Guide](quickstart.md)
+*   [Byobu Configuration Details](byobu-config.md)
+*   [Kaku Feature Comparison](kaku-comparison.md)
 *   [Kaku Features Analysis](kaku-features-analysis.md)
-*   [Extension Plan](extension-plan.md)
 *   [Troubleshooting](troubleshooting.md)
+*   [Changelog](CHANGES.md) - Recent configuration fixes
 
 ## 📝 License
 
