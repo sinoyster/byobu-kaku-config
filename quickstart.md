@@ -114,9 +114,18 @@ byobu-tmux
 | `s` | 水平分割面板 |
 | `F5` | 重新加载配置 |
 
-## 6. 常用命令
+## 6. 故障排除
 
-### 6.1 Byobu 会话管理
+如果配置未生效，请查看 [故障排除指南](troubleshooting.md) 或运行：
+
+```bash
+cd ~/projects/byobu-kaku-config
+./test-config.sh
+```
+
+## 7. 常用命令
+
+### 7.1 Byobu 会话管理
 
 ```bash
 # 启动新会话
@@ -131,7 +140,7 @@ byobu-tmux list-sessions
 # 断开当前会话（在 Byobu 中按 F6）
 ```
 
-### 6.2 Tmux 命令（在 Byobu 中使用）
+### 7.2 Tmux 命令（在 Byobu 中使用）
 
 ```bash
 # 在 Byobu 中按 Ctrl + b 然后输入命令
