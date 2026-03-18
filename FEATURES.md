@@ -53,6 +53,36 @@ cd ~/projects/byobu-kaku-config
 ./install-extended.sh
 ```
 
+## 🌐 平台支持
+
+### 远程 SSH 登录
+- ✅ 支持远程 SSH 连接
+- ✅ 断开连接后会话保持
+- ✅ 重新连接后自动恢复
+
+### WSL (Windows Subsystem for Linux)
+- ✅ 在 WSL (Ubuntu/Debian) 中完美运行
+- ✅ 提供 Linux 终端体验
+- ✅ 支持 Windows 文件系统访问
+
+**WSL 配置步骤：**
+1. 安装 WSL (Ubuntu)：
+   ```powershell
+   wsl --install -d Ubuntu
+   ```
+2. 打开 WSL 终端
+3. 安装 Byobu：
+   ```bash
+   sudo apt update
+   sudo apt install byobu
+   ```
+4. 克隆并配置本项目：
+   ```bash
+   git clone https://github.com/yourusername/byobu-kaku-config.git
+   cd byobu-kaku-config
+   ./install.sh
+   ```
+
 ## 🔧 快捷键列表
 
 | 功能 | 快捷键 |
